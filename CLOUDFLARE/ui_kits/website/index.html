@@ -1,0 +1,484 @@
+<!-- @dsCard group="Website" viewport="1440x900" subtitle="Homepage institucional — jornada da requisição" name="Homepage" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian — A rede que move a Internet</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--void-900); font-family: var(--font-body); color: var(--fog-100); }
+  a { color: var(--link); } a:hover { color: var(--link-hover); }
+  .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 64px; }
+  .wide { max-width: var(--container-wide); }
+  .eyebrow { font-family: var(--font-mono); font-size: var(--text-eyebrow); font-weight: 500; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--signal-400); margin: 0 0 16px; }
+  .light .eyebrow { color: var(--signal-700); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: var(--tracking-display); margin: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  section { padding: 112px 0; }
+  @media (max-width: 1100px) {
+    .wrap { padding: 0 32px; }
+    .grid3 { grid-template-columns: repeat(2, 1fr); }
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 80px 0; }
+    .nav-links { display: none !important; }
+    .menu-btn { display: inline-flex !important; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .grid3, .grid4, .grid2 { grid-template-columns: 1fr; }
+    .grid2 { gap: 32px; }
+    section { padding: 64px 0; }
+    .hero-ctas { flex-direction: column; align-items: stretch; }
+  }
+  .rise { animation: ds-rise var(--dur-story) var(--ease-out) both; }
+  .dots-bg { background-image: radial-gradient(rgba(139,149,167,0.13) 1px, transparent 1px); background-size: 24px 24px; }
+  .hero-grid { max-width: var(--container-wide); margin: 0 auto; display: grid; grid-template-columns: minmax(380px, 560px) 1fr; gap: 32px; align-items: center; padding: 88px 64px 32px; }
+  .hero-globe { position: relative; min-height: 440px; }
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 64px 32px 24px; }
+    .hero-globe { min-height: 340px; }
+  }
+  @media (max-width: 640px) { .hero-grid { padding: 48px 20px 16px; } }
+  /* Signal Flood — CTA final */
+  .floodwrap { padding: 48px 40px 64px; background: var(--void-950); }
+  @media (max-width: 700px) { .floodwrap { padding: 24px 16px 40px; } }
+  .flood { position: relative; border-radius: var(--radius-xl); background: var(--surface-flood); color: var(--text-on-flood); text-align: center; overflow: hidden; padding: 100px 40px 0; background-image: radial-gradient(color-mix(in oklab, var(--void-950) 14%, transparent) 1px, transparent 1px); background-size: 16px 16px; }
+  .flood .inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .fbadge { display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-on-flood); border: 1px solid color-mix(in oklab, var(--void-950) 35%, transparent); border-radius: 999px; padding: 6px 16px; margin-bottom: 26px; }
+  .fbadge a { color: var(--text-on-flood); font-weight: 600; }
+  .flood h2 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin: 0 auto 14px; }
+  .flood p { color: color-mix(in oklab, var(--void-950) 78%, transparent); font-size: 17px; max-width: 540px; margin: 0 auto 30px; }
+  .flood .pillbtn { display: inline-block; font-weight: 600; font-size: 15px; background: var(--paper-0); color: var(--ink-900); border-radius: 999px; padding: 14px 30px; text-decoration: none; box-shadow: 0 2px 10px rgba(7,9,13,0.18); transition: transform var(--dur-base) var(--ease-out); }
+  .flood .pillbtn:hover { transform: translateY(-2px); color: var(--ink-900); }
+  .fglow { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); width: min(680px, 80%); height: 210px; background: radial-gradient(ellipse at 50% 100%, rgba(255,241,204,0.95) 0%, rgba(255,214,140,0.5) 40%, transparent 72%); pointer-events: none; }
+  .ftile { position: absolute; width: 60px; height: 60px; border: 1.5px dashed color-mix(in oklab, var(--paper-0) 55%, transparent); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: color-mix(in oklab, var(--paper-0) 80%, transparent); background: color-mix(in oklab, var(--paper-0) 7%, transparent); animation: ftile-float 7s ease-in-out infinite alternate; }
+  .ftile svg, .ftile i { width: 25px; height: 25px; }
+  @keyframes ftile-float { from { translate: 0 -5px; } to { translate: 0 5px; } }
+  @media (max-width: 900px) { .ftile { display: none; } }
+  .flood .tickerband { position: relative; z-index: 2; margin: 76px -40px 0; border-top: 1px dashed color-mix(in oklab, var(--void-950) 28%, transparent); }
+  .ring { position: absolute; border: 1px solid var(--pulse-400); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  @keyframes ember-in { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 70% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+  .ember-line { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--ember-500); animation: ember-in 2.6s var(--ease-linear) infinite; }
+  @media (prefers-reduced-motion: reduce) { .ember-line { display: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+const { Button, TextLink, Badge, Tag, Card, Metric, CodeBlock, Tabs, Accordion, NetworkMap, Globe, Ticker, Testimonial } = NS;
+const { useState, useEffect } = React;
+
+const Icon = ({ name, size = 24, color = 'var(--signal-400)' }) => (
+  <i data-lucide={name} style={{ width: size, height: size, color, display: 'inline-block' }}></i>
+);
+
+function Logo({ dark = true }) {
+  return (
+    <a href="#" aria-label="Meridian — início" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+      <img src={dark ? '../../assets/meridian-mark.svg' : '../../assets/meridian-mark-ink.svg'} alt="" style={{ height: 26 }} />
+      <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 20, letterSpacing: '-0.02em', color: dark ? 'var(--fog-100)' : 'var(--ink-900)' }}>meridian</span>
+    </a>
+  );
+}
+
+function Announcement() {
+  return (
+    <div data-theme="dark" style={{ background: 'var(--void-950)', borderBottom: '1px solid rgba(185,193,206,0.10)', padding: '9px 0', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 12.5, color: 'var(--fog-300)' }}>
+      <span style={{ color: 'var(--signal-400)' }}>●</span>&nbsp; Meridian Cortex agora em beta aberto — inferência de IA em 340 cidades. <a href="#" style={{ color: 'var(--fog-100)' }}>Testar agora →</a>
+    </div>
+  );
+}
+
+const PRODUCTS = [
+  { icon: 'globe', name: 'Meridian Edge', desc: 'CDN global com cache inteligente e roteamento por menor latência.', tag: 'Entrega' },
+  { icon: 'shield', name: 'Meridian Shield', desc: 'Mitigação de DDoS em segundos e WAF gerenciado na borda.', tag: 'Segurança' },
+  { icon: 'lock', name: 'Meridian Gate', desc: 'Zero Trust para equipes: acesso sem VPN, verificado a cada requisição.', tag: 'Acesso' },
+  { icon: 'terminal', name: 'Meridian Run', desc: 'Funções serverless executadas a menos de 50 ms de qualquer usuário.', tag: 'Compute' },
+  { icon: 'database', name: 'Meridian Store', desc: 'Armazenamento distribuído sem taxas de egresso.', tag: 'Dados' },
+  { icon: 'cpu', name: 'Meridian Cortex', desc: 'Inferência de modelos de IA na borda, perto de quem pergunta.', tag: 'IA' },
+];
+
+function MegaMenu({ open }) {
+  if (!open) return null;
+  return (
+    <div style={{ position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', width: 720, background: 'var(--void-850)', border: '1px solid rgba(185,193,206,0.14)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)', padding: 20, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, zIndex: 200 }}>
+      {PRODUCTS.map(p => (
+        <a key={p.name} href="#produtos" style={{ display: 'flex', gap: 12, padding: '10px 12px', borderRadius: 'var(--radius-sm)', textDecoration: 'none', color: 'var(--fog-100)', transition: 'background var(--dur-base) var(--ease-out)' }}
+           onMouseEnter={e => e.currentTarget.style.background = 'var(--void-800)'}
+           onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+          <Icon name={p.icon} size={20} />
+          <span>
+            <span style={{ display: 'block', fontWeight: 600, fontSize: 14.5 }}>{p.name}</span>
+            <span style={{ display: 'block', fontSize: 12.5, color: 'var(--fog-500)', marginTop: 2 }}>{p.desc}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Header() {
+  const [menu, setMenu] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const item = { fontSize: 14.5, fontWeight: 500, color: 'var(--fog-300)', textDecoration: 'none', padding: '8px 12px', borderRadius: 'var(--radius-sm)' };
+  return (
+    <header data-theme="dark" style={{ position: 'sticky', top: 0, zIndex: 100, background: 'color-mix(in oklab, var(--void-900) 82%, transparent)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(185,193,206,0.10)' }}>
+      <div className="wrap wide" style={{ display: 'flex', alignItems: 'center', gap: 28, height: 64 }}>
+        <Logo />
+        <nav className="nav-links" aria-label="Principal" style={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
+          <div style={{ position: 'relative' }} onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
+            <a href="#produtos" aria-expanded={menu} style={{ ...item, color: menu ? 'var(--fog-100)' : item.color, display: 'inline-flex', alignItems: 'center', gap: 5 }}>Produtos <span aria-hidden="true" style={{ fontSize: 10 }}>▾</span></a>
+            <MegaMenu open={menu} />
+          </div>
+          <a href="#seguranca" style={item}>Segurança</a>
+          <a href="#devs" style={item}>Desenvolvedores</a>
+          <a href="#planos" style={item}>Planos</a>
+        </nav>
+        <div className="nav-links" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <Button variant="ghost" size="sm">Entrar</Button>
+          <Button size="sm">Começar grátis</Button>
+        </div>
+        <button className="menu-btn" aria-label="Abrir menu" onClick={() => setMobile(!mobile)} style={{ display: 'none', marginLeft: 'auto', background: 'none', border: '1px solid rgba(185,193,206,0.2)', borderRadius: 8, color: 'var(--fog-100)', padding: '8px 12px', fontFamily: 'var(--font-mono)', fontSize: 13, cursor: 'pointer' }}>{mobile ? '✕' : '☰'}</button>
+      </div>
+      {mobile && (
+        <nav aria-label="Menu móvel" style={{ borderTop: '1px solid rgba(185,193,206,0.10)', padding: '12px 20px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {['Produtos', 'Segurança', 'Desenvolvedores', 'Planos'].map(l => <a key={l} href={'#' + l.toLowerCase()} style={{ ...item, padding: '12px 8px' }}>{l}</a>)}
+          <div style={{ display: 'flex', gap: 10, paddingTop: 10 }}><Button variant="secondary" size="sm" style={{ flex: 1 }}>Entrar</Button><Button size="sm" style={{ flex: 1 }}>Começar grátis</Button></div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section data-theme="dark" className="dots-bg" style={{ background: 'var(--grad-horizon)', padding: 0, overflow: 'hidden' }}>
+      <div className="hero-grid">
+        <div>
+          <p className="eyebrow rise">a rede que move a internet</p>
+          <h1 className="rise" style={{ fontSize: 'clamp(40px, 4.6vw, 68px)', fontWeight: 700, lineHeight: 1.02, animationDelay: '60ms' }}>
+            Construa na borda.<br />Entregue em <span style={{ background: 'var(--grad-ember)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>qualquer lugar</span>.
+          </h1>
+          <p className="rise" style={{ fontSize: 'var(--text-lead)', lineHeight: 1.55, color: 'var(--fog-300)', maxWidth: 480, margin: '22px 0 32px', animationDelay: '120ms' }}>
+            Uma malha global de 340 cidades protege, processa e entrega suas aplicações a menos de 50 ms de 95% da população conectada.
+          </p>
+          <div className="hero-ctas rise" style={{ display: 'flex', gap: 14, animationDelay: '180ms' }}>
+            <Button size="lg">Começar grátis</Button>
+            <Button variant="secondary" size="lg">Falar com vendas</Button>
+          </div>
+        </div>
+        <div className="hero-globe rise" style={{ animationDelay: '240ms' }}>
+          <Globe height={480} showLabels style={{ position: 'absolute', inset: 0, height: '100%' }} />
+        </div>
+      </div>
+      <Ticker duration={26} items={['CDN em 340 cidades', 'Zero cold start', 'Zero Trust sem complexidade', 'Deploy em 1.2s', 'Inferência de IA na borda']} />
+    </section>
+  );
+}
+
+function Metrics() {
+  return (
+    <section data-theme="dark" style={{ padding: '56px 0', borderTop: '1px solid rgba(185,193,206,0.10)', borderBottom: '1px solid rgba(185,193,206,0.10)' }} aria-label="Métricas da plataforma">
+      <div className="wrap grid4">
+        <Metric value={340} label="cidades na malha global" />
+        <Metric value={247} unit="bi/dia" label="ameaças bloqueadas" />
+        <Metric value={28} unit="ms" label="latência média global" />
+        <Metric value={99.99} unit="%" decimals={2} label="disponibilidade histórica" />
+      </div>
+    </section>
+  );
+}
+
+function Clients() {
+  const names = ['NORDWIND', 'HELIX BANK', 'ORBITEL', 'KUMA GAMES', 'VETRA', 'PLAYA'];
+  return (
+    <section className="light" style={{ background: 'var(--paper-50)', color: 'var(--ink-900)', padding: '64px 0' }}>
+      <div className="wrap" style={{ textAlign: 'center' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-400)', margin: '0 0 28px' }}>Confiado por equipes em 120 países</p>
+        <div style={{ display: 'flex', gap: 'clamp(24px, 4vw, 56px)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+          {names.map(n => <span key={n} style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 17, letterSpacing: '0.04em', color: 'var(--ink-400)' }}>{n}</span>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Products() {
+  return (
+    <section id="produtos" className="light" style={{ background: 'var(--paper-100)', color: 'var(--ink-900)' }}>
+      <div className="wrap">
+        <p className="eyebrow">uma plataforma, sete produtos</p>
+        <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600, maxWidth: 560 }}>Tudo que sua aplicação atravessa, em uma única malha.</h2>
+        <div className="grid3" style={{ marginTop: 48 }}>
+          {PRODUCTS.map(p => (
+            <Card key={p.name} interactive>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                <Icon name={p.icon} size={26} color="var(--signal-600)" />
+                <Tag>{p.tag}</Tag>
+              </div>
+              <h3 style={{ fontSize: 19, fontWeight: 600, marginBottom: 8 }}>{p.name}</h3>
+              <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink-600)' }}>{p.desc}</p>
+              <TextLink href="#">Conhecer</TextLink>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Security() {
+  const embers = [
+    { top: '12%', left: '-4%', dx: '150px', dy: '60px', delay: '0s' },
+    { top: '38%', left: '-6%', dx: '170px', dy: '10px', delay: '-.9s' },
+    { top: '70%', left: '-3%', dx: '150px', dy: '-50px', delay: '-1.7s' },
+    { top: '8%', left: '104%', dx: '-160px', dy: '70px', delay: '-.5s' },
+    { top: '55%', left: '105%', dx: '-170px', dy: '-20px', delay: '-1.3s' },
+    { top: '85%', left: '103%', dx: '-150px', dy: '-70px', delay: '-2.1s' },
+  ];
+  return (
+    <section id="seguranca" data-theme="dark" style={{ background: 'var(--void-950)' }}>
+      <div className="wrap grid2">
+        <div>
+          <p className="eyebrow">meridian shield</p>
+          <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600 }}>247 bilhões de ameaças bloqueadas por dia. Automaticamente.</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fog-300)', margin: '20px 0 28px' }}>
+            Ataques são absorvidos na borda, antes de chegarem à sua origem. Mitigação de DDoS em segundos, WAF gerenciado e inteligência de ameaças compartilhada por toda a malha — sem configuração.
+          </p>
+          <div style={{ display: 'flex', gap: 36, marginBottom: 32 }}>
+            <Metric value={3} unit="s" size="sm" label="tempo médio de mitigação" />
+            <Metric value={100} unit="%" size="sm" label="do tráfego inspecionado" />
+          </div>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <Button>Ativar proteção</Button>
+            <Button variant="ghost">Como funciona</Button>
+          </div>
+        </div>
+        <div style={{ position: 'relative', height: 380, background: 'var(--void-900)', border: '1px solid rgba(185,193,206,0.10)', borderRadius: 'var(--radius-xl)', overflow: 'hidden' }} role="img" aria-label="Visualização: ataques (pontos vermelhos) absorvidos pelas camadas de proteção antes do núcleo">
+          <span className="ring" style={{ width: 90, height: 90, opacity: .9 }}></span>
+          <span className="ring" style={{ width: 170, height: 170, opacity: .45 }}></span>
+          <span className="ring" style={{ width: 250, height: 250, opacity: .2 }}></span>
+          <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 12, height: 12, borderRadius: '50%', background: 'var(--signal-500)', boxShadow: 'var(--shadow-glow)' }}></span>
+          {embers.map((e, i) => <span key={i} className="ember-line" style={{ top: e.top, left: e.left, '--dx': e.dx, '--dy': e.dy, animationDelay: e.delay }}></span>)}
+          <span style={{ position: 'absolute', left: 18, bottom: 14, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fog-500)' }}>ataques absorvidos na borda · origem intocada</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Developers() {
+  return (
+    <section id="devs" data-theme="dark" style={{ background: 'var(--void-900)' }}>
+      <div className="wrap grid2">
+        <div style={{ order: 2 }}>
+          <p className="eyebrow">meridian run</p>
+          <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600 }}>Do commit à borda em 1.2 segundos.</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fog-300)', margin: '20px 0 28px' }}>
+            Escreva uma função, rode <code style={{ fontFamily: 'var(--font-mono)', fontSize: 14, background: 'var(--void-800)', padding: '2px 7px', borderRadius: 4, color: 'var(--signal-400)' }}>meridian deploy</code> e ela executa em 340 cidades. Sem servidores, sem regiões, sem cold start.
+          </p>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <Button>Ler o quickstart</Button>
+            <Button variant="ghost">Referência da API</Button>
+          </div>
+        </div>
+        <div style={{ order: 1 }}>
+          <Tabs tabs={[
+            { label: 'Terminal', content: <CodeBlock title="terminal" cursor lines={['❯ meridian deploy', '# empacotando worker…', '# propagando para 340 cidades', '✓ ativo na borda em 1.2s', '  https://app.meridian.dev']} /> },
+            { label: 'worker.js', content: <CodeBlock title="worker.js" lang="js" lines={["export default {", "  async fetch(req, env) {", "    const geo = req.meridian.city;", "    return new Response(`olá, ${geo}`);", "  }", "}"]} /> },
+          ]} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AI() {
+  return (
+    <section className="light" style={{ background: 'var(--paper-50)', color: 'var(--ink-900)' }}>
+      <div className="wrap grid2">
+        <div>
+          <p className="eyebrow">meridian cortex</p>
+          <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600 }}>IA que responde de perto, não de longe.</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ink-600)', margin: '20px 0 28px' }}>
+            Modelos abertos servidos na borda: a inferência acontece na cidade do usuário, não em um data center a um oceano de distância. Agentes roteiam pela malha com a mesma proteção do restante do tráfego.
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 28 }}>
+            <Tag>Inferência</Tag><Tag>Embeddings</Tag><Tag>Agentes</Tag><Tag>Vetores</Tag>
+          </div>
+          <Button>Explorar modelos</Button>
+        </div>
+        <Card style={{ padding: 28 }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-400)', margin: '0 0 18px' }}>rota de inferência</p>
+          {[
+            ['usuário · São Paulo', 'pergunta enviada', 'globe'],
+            ['borda · GRU', 'modelo executa a 4 ms', 'cpu'],
+            ['resposta', '38 tokens/s · 22 ms total', 'zap'],
+          ].map(([a, b, ic], i) => (
+            <div key={a} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '13px 0', borderTop: i ? '1px dashed var(--border-subtle)' : 'none' }}>
+              <Icon name={ic} size={20} color="var(--signal-600)" />
+              <span style={{ fontSize: 14.5, fontWeight: 600, flex: 1 }}>{a}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, color: 'var(--ink-400)' }}>{b}</span>
+            </div>
+          ))}
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function Plans() {
+  const plans = [
+    { name: 'Grátis', price: 'US$ 0', desc: 'Para projetos pessoais e testes.', items: ['CDN global', 'Proteção DDoS básica', '100 mil requisições/dia'], cta: 'Começar grátis', variant: 'secondary' },
+    { name: 'Pro', price: 'US$ 24', per: '/mês', desc: 'Para sites e aplicações em produção.', items: ['Tudo do Grátis', 'WAF gerenciado', 'Analytics em tempo real', 'Suporte prioritário'], cta: 'Assinar Pro', variant: 'primary', featured: true },
+    { name: 'Business', price: 'US$ 240', per: '/mês', desc: 'Para equipes com tráfego crítico.', items: ['Tudo do Pro', 'SLA 100%', 'Zero Trust incluído', 'Logs por requisição'], cta: 'Falar com vendas', variant: 'secondary' },
+  ];
+  return (
+    <section id="planos" className="light" style={{ background: 'var(--paper-100)', color: 'var(--ink-900)' }}>
+      <div className="wrap">
+        <div style={{ textAlign: 'center', maxWidth: 560, margin: '0 auto 48px' }}>
+          <p className="eyebrow">planos</p>
+          <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600 }}>Comece grátis. Escale quando o tráfego escalar.</h2>
+        </div>
+        <div className="grid3">
+          {plans.map(p => (
+            <Card key={p.name} style={p.featured ? { border: '1.5px solid var(--signal-500)', position: 'relative' } : {}}>
+              {p.featured && <Badge tone="signal" style={{ position: 'absolute', top: -11, left: 20 }}>Mais popular</Badge>}
+              <h3 style={{ fontSize: 17, fontWeight: 600, marginBottom: 12 }}>{p.name}</h3>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 6 }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em' }}>{p.price}</span>
+                {p.per && <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--ink-400)' }}>{p.per}</span>}
+              </div>
+              <p style={{ margin: '0 0 18px', fontSize: 14, color: 'var(--ink-600)' }}>{p.desc}</p>
+              <ul style={{ listStyle: 'none', margin: '0 0 22px', padding: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>
+                {p.items.map(it => (
+                  <li key={it} style={{ fontSize: 14, color: 'var(--ink-600)', display: 'flex', gap: 9, alignItems: 'center' }}>
+                    <span aria-hidden="true" style={{ color: 'var(--ok-600)', fontWeight: 700 }}>✓</span>{it}
+                  </li>
+                ))}
+              </ul>
+              <Button variant={p.variant} style={{ width: '100%' }}>{p.cta}</Button>
+            </Card>
+          ))}
+        </div>
+        <p style={{ textAlign: 'center', marginTop: 28, fontSize: 14, color: 'var(--ink-600)' }}>
+          Precisa de contratos, compliance e volumes dedicados? <TextLink href="#">Meridian Enterprise</TextLink>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Cases() {
+  return (
+    <section data-theme="dark" style={{ background: 'var(--void-900)' }}>
+      <div className="wrap">
+        <p className="eyebrow">quem constrói na malha</p>
+        <h2 style={{ fontSize: 'var(--text-h2)', fontWeight: 600, maxWidth: 560 }}>Equipes reais, tráfego real.</h2>
+        <div style={{ marginTop: 36 }}>
+          <Testimonial items={[
+            { quote: 'Migramos 40 serviços em um fim de semana. A latência caiu 60% e a conta de egresso, 80%.', author: 'Ana Duarte', role: 'CTO, Nordwind', company: 'NORDWIND' },
+            { quote: 'O WAF bloqueou um ataque de 2 Tbps sem nenhuma ação nossa. Ficamos sabendo pelo relatório.', author: 'Rafael Lima', role: 'Head de SRE, Helix Bank', company: 'HELIX' },
+            { quote: 'Servimos inferência a 22 ms do usuário, em três continentes, com um único deploy.', author: 'Marta Sousa', role: 'VP Eng, Orbitel', company: 'ORBITEL' },
+          ]} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCTA() {
+  return (
+    <section data-theme="dark" className="floodwrap" aria-label="CTA final">
+      <div className="flood">
+        <span className="ftile" style={{ left: '6%', top: '16%', transform: 'rotate(-9deg)' }} aria-hidden="true"><i data-lucide="globe"></i></span>
+        <span className="ftile" style={{ left: '14%', top: '56%', transform: 'rotate(7deg)', animationDelay: '-2s' }} aria-hidden="true"><i data-lucide="shield"></i></span>
+        <span className="ftile" style={{ left: '24%', top: '26%', transform: 'rotate(4deg)', animationDelay: '-4s', width: 50, height: 50 }} aria-hidden="true"><i data-lucide="database"></i></span>
+        <span className="ftile" style={{ right: '6%', top: '20%', transform: 'rotate(10deg)', animationDelay: '-1s' }} aria-hidden="true"><i data-lucide="terminal"></i></span>
+        <span className="ftile" style={{ right: '15%', top: '58%', transform: 'rotate(-6deg)', animationDelay: '-3s' }} aria-hidden="true"><i data-lucide="cpu"></i></span>
+        <span className="ftile" style={{ right: '25%', top: '28%', transform: 'rotate(-12deg)', animationDelay: '-5s', width: 50, height: 50 }} aria-hidden="true"><i data-lucide="zap"></i></span>
+        <div className="inner">
+          <span className="fbadge">Meridian Connect 2026 · 19–21 out · <a href="#">Inscreva-se</a></span>
+          <h2>Construa sem fronteiras</h2>
+          <p>Junte-se a milhares de equipes que eliminaram a complexidade de infraestrutura. Comece grátis — sem cartão de crédito.</p>
+          <a className="pillbtn" href="#">Começar grátis</a>
+        </div>
+        <div className="fglow" aria-hidden="true"></div>
+        <div className="tickerband">
+          <Ticker tone="flood" duration={24} items={['Deploy em 340 cidades instantaneamente', 'Defesa contra os maiores ataques DDoS', 'Preço previsível, sem surpresas', 'Zero Trust que aposenta a VPN']} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const cols = [
+    ['Produtos', ['Edge', 'Shield', 'Gate', 'Run', 'Store', 'Cortex', 'Pulse']],
+    ['Desenvolvedores', ['Documentação', 'Referência da API', 'Status da malha', 'Changelog']],
+    ['Empresa', ['Sobre', 'Carreiras', 'Imprensa', 'Contato']],
+    ['Recursos', ['Blog', 'Cases', 'Comunidade', 'Confiança e segurança']],
+  ];
+  return (
+    <footer data-theme="dark" style={{ background: 'var(--void-950)', borderTop: '1px solid rgba(185,193,206,0.10)', padding: '72px 0 40px' }}>
+      <div className="wrap grid4" style={{ gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1fr', gap: 32 }}>
+        <div>
+          <Logo />
+          <p style={{ fontSize: 13.5, color: 'var(--fog-500)', lineHeight: 1.6, marginTop: 14, maxWidth: 220 }}>A rede que move a Internet. 340 cidades, uma malha.</p>
+          <Badge tone="ok" dot style={{ marginTop: 14 }}>Todos os sistemas operacionais</Badge>
+        </div>
+        {cols.map(([t, links]) => (
+          <nav key={t} aria-label={t}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fog-500)', margin: '0 0 14px' }}>{t}</p>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>
+              {links.map(l => <li key={l}><a href="#" style={{ fontSize: 14, color: 'var(--fog-300)', textDecoration: 'none' }}>{l}</a></li>)}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginTop: 56, paddingTop: 24, borderTop: '1px solid rgba(185,193,206,0.08)', fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--fog-700)' }}>
+        <span>© 2026 Meridian Networks — marca fictícia para fins de estudo</span>
+        <span>Privacidade · Termos · Cookies</span>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  useEffect(() => { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } }); });
+  return (
+    <div>
+      <a href="#produtos" style={{ position: 'absolute', left: -9999, top: 0 }} onFocus={e => { e.target.style.left = '16px'; e.target.style.top = '12px'; e.target.style.zIndex = 999; }} onBlur={e => { e.target.style.left = '-9999px'; }}>Pular para o conteúdo</a>
+      <Announcement />
+      <Header />
+      <main>
+        <div data-screen-label="Hero"><Hero /></div>
+        <div data-screen-label="Métricas"><Metrics /></div>
+        <div data-screen-label="Clientes"><Clients /></div>
+        <div data-screen-label="Produtos"><Products /></div>
+        <div data-screen-label="Segurança"><Security /></div>
+        <div data-screen-label="Desenvolvedores"><Developers /></div>
+        <div data-screen-label="IA"><AI /></div>
+        <div data-screen-label="Cases"><Cases /></div>
+        <div data-screen-label="Planos"><Plans /></div>
+        <div data-screen-label="CTA final"><FinalCTA /></div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+});
+</script>
+</body>
+</html>

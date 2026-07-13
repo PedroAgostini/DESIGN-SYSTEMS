@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x170" subtitle="Paper + Ink — seções editoriais claras" name="Neutros claros" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; font-family: var(--font-mono); background: #fff; }
+  .row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sw { flex: 1; height: 52px; border-radius: 8px; display: flex; align-items: flex-end; padding: 6px 8px; box-sizing: border-box; font-size: 10px; letter-spacing: 0.04em; border: 1px solid var(--border-subtle); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw" style="background:var(--paper-0);color:var(--ink-400)">paper-0 · card</div>
+    <div class="sw" style="background:var(--paper-50);color:var(--ink-400)">50 · página</div>
+    <div class="sw" style="background:var(--paper-100);color:var(--ink-400)">100 · inset</div>
+    <div class="sw" style="background:var(--paper-200);color:var(--ink-600)">200</div>
+    <div class="sw" style="background:var(--paper-300);color:var(--ink-600)">300</div>
+  </div>
+  <div class="row" style="margin-bottom:0">
+    <div class="sw" style="background:var(--ink-900);color:var(--paper-50)">ink-900 · texto</div>
+    <div class="sw" style="background:var(--ink-600);color:var(--paper-50)">600 · secundário</div>
+    <div class="sw" style="background:var(--ink-400);color:var(--paper-50)">400 · muted</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing & Layout" viewport="700x210" subtitle="12 / 8 / 4 colunas · containers 1200 / 1440 / 720" name="Grid e containers" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: var(--paper-50); font-family: var(--font-mono); font-size: 11px; color: var(--ink-600); }
+  .label { margin-bottom: 6px; }
+  .grid { display: grid; gap: 6px; margin-bottom: 14px; }
+  .grid i { height: 26px; background: color-mix(in oklab, var(--signal-500) 18%, transparent); border: 1px dashed color-mix(in oklab, var(--signal-600) 45%, transparent); border-radius: 3px; }
+  .meta { display: flex; gap: 20px; color: var(--ink-400); }
+</style>
+</head>
+<body>
+  <div class="label">desktop ≥1200 — 12 col · gutter 24 · margem 64</div>
+  <div class="grid" style="grid-template-columns:repeat(12,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="label">tablet ≥900 — 8 col · gutter 20 · margem 32</div>
+  <div class="grid" style="grid-template-columns:repeat(8,1fr);max-width:66%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="label">mobile — 4 col · gutter 16 · margem 20</div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);max-width:33%"><i></i><i></i><i></i><i></i></div>
+  <div class="meta"><span>--container-max 1200</span><span>--container-wide 1440</span><span>--container-prose 720</span><span>bp: 640 / 900 / 1200 / 1440</span></div>
+</body>
+</html>

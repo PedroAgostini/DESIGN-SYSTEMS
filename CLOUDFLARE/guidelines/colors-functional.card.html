@@ -1,0 +1,23 @@
+<!-- @dsCard group="Colors" viewport="700x150" subtitle="Sucesso, alerta, erro, informação + Ember (ameaça)" name="Cores funcionais" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; font-family: var(--font-mono); background: var(--paper-50); }
+  .row { display: flex; gap: 8px; }
+  .sw { flex: 1; border-radius: 8px; padding: 10px; box-sizing: border-box; font-size: 10px; letter-spacing: 0.04em; }
+  .chip { height: 40px; border-radius: 6px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--ok-500)"></div><span style="color:var(--ok-600)">ok · sucesso</span></div>
+    <div class="sw"><div class="chip" style="background:var(--warn-500)"></div><span style="color:var(--warn-600)">warn · alerta</span></div>
+    <div class="sw"><div class="chip" style="background:var(--error-500)"></div><span style="color:var(--error-600)">error · erro</span></div>
+    <div class="sw"><div class="chip" style="background:var(--info-500)"></div><span style="color:var(--info-600)">info · informação</span></div>
+    <div class="sw"><div class="chip" style="background:var(--ember-500)"></div><span style="color:var(--ember-500)">ember · ameaça</span></div>
+  </div>
+</body>
+</html>

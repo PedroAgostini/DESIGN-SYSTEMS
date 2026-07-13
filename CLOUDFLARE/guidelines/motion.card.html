@@ -1,0 +1,27 @@
+<!-- @dsCard group="Motion" viewport="700x210" subtitle="Durações, easing e regras — movimento = latência visível" name="Motion" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 18px 20px; background: var(--void-900); font-family: var(--font-mono); color: var(--fog-300); font-size: 11px; }
+  .lane { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .lane span:first-child { width: 190px; color: var(--fog-500); }
+  .track { flex: 1; height: 22px; border-radius: 4px; background: var(--void-850); position: relative; overflow: hidden; }
+  .dot { position: absolute; top: 5px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--signal-500); }
+  .t1 .dot { animation: go 1.6s cubic-bezier(0.16,1,0.3,1) infinite; }
+  .t2 .dot { animation: go 1.6s cubic-bezier(0.65,0,0.35,1) infinite; background: var(--pulse-400); }
+  .t3 .dot { animation: go 1.6s linear infinite; background: var(--fog-500); }
+  @keyframes go { 0% { left: 4px; } 55%, 100% { left: calc(100% - 16px); } }
+  .rules { color: var(--fog-500); line-height: 1.7; border-top: 1px solid rgba(185,193,206,0.12); padding-top: 10px; }
+  .rules b { color: var(--fog-300); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="lane t1"><span>--ease-out · entradas</span><div class="track"><div class="dot"></div></div></div>
+  <div class="lane t2"><span>--ease-inout · layout</span><div class="track"><div class="dot"></div></div></div>
+  <div class="lane t3"><span>linear · loops de dados</span><div class="track"><div class="dot"></div></div></div>
+  <div class="rules"><b>fast 120</b> feedback · <b>base 200</b> hover · <b>slow 320</b> entradas · <b>story 600</b> scroll/count-up — só transform/opacity · stagger 60ms · parallax ≤ 24px · reduced-motion: loops param, valores finais</div>
+</body>
+</html>

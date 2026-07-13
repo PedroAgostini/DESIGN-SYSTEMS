@@ -1,0 +1,37 @@
+<!-- @dsCard group="Brand" viewport="700x170" subtitle="Lucide outline 1.5px · 16/20/24/32 · sem preenchimento, sem emoji" name="Iconografia" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-mono); color: var(--ink-600); }
+  .row { display: flex; gap: 22px; align-items: center; margin-bottom: 14px; }
+  .ic { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 9.5px; }
+  svg { color: var(--ink-600); }
+  .focal svg { color: var(--signal-600); }
+  .sizes { display: flex; gap: 16px; align-items: flex-end; font-size: 9.5px; border-top: 1px solid var(--border-subtle); padding-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="ic"><i data-lucide="globe" style="width:24px;height:24px"></i>rede</div>
+    <div class="ic"><i data-lucide="shield" style="width:24px;height:24px"></i>segurança</div>
+    <div class="ic"><i data-lucide="zap" style="width:24px;height:24px"></i>performance</div>
+    <div class="ic"><i data-lucide="server" style="width:24px;height:24px"></i>infra</div>
+    <div class="ic"><i data-lucide="terminal" style="width:24px;height:24px"></i>dev</div>
+    <div class="ic"><i data-lucide="cpu" style="width:24px;height:24px"></i>ia</div>
+    <div class="ic"><i data-lucide="activity" style="width:24px;height:24px"></i>métricas</div>
+    <div class="ic"><i data-lucide="lock" style="width:24px;height:24px"></i>zero trust</div>
+    <div class="ic focal"><i data-lucide="waypoints" style="width:24px;height:24px"></i>focal → signal</div>
+  </div>
+  <div class="sizes">
+    <div class="ic"><i data-lucide="globe" style="width:16px;height:16px"></i>16 inline</div>
+    <div class="ic"><i data-lucide="globe" style="width:20px;height:20px"></i>20 ui</div>
+    <div class="ic"><i data-lucide="globe" style="width:24px;height:24px"></i>24 cards</div>
+    <div class="ic"><i data-lucide="globe" style="width:32px;height:32px"></i>32 destaque</div>
+  </div>
+  <script>lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });</script>
+</body>
+</html>

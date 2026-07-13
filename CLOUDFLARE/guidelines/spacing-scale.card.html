@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing & Layout" viewport="700x190" subtitle="Escala 4px — --space-1 a --space-40" name="Escala de espaçamento" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: var(--paper-50); font-family: var(--font-mono); }
+  .r { display: flex; align-items: center; gap: 12px; margin-bottom: 7px; font-size: 11px; color: var(--ink-600); }
+  .r span:first-child { width: 84px; }
+  .bar { height: 12px; background: var(--signal-500); border-radius: 2px; }
+</style>
+</head>
+<body>
+  <div class="r"><span>--space-2 · 8</span><div class="bar" style="width:8px"></div></div>
+  <div class="r"><span>--space-4 · 16</span><div class="bar" style="width:16px"></div></div>
+  <div class="r"><span>--space-6 · 24</span><div class="bar" style="width:24px"></div></div>
+  <div class="r"><span>--space-8 · 32</span><div class="bar" style="width:32px"></div></div>
+  <div class="r"><span>--space-12 · 48</span><div class="bar" style="width:48px"></div></div>
+  <div class="r"><span>--space-16 · 64</span><div class="bar" style="width:64px"></div></div>
+  <div class="r"><span>--space-24 · 96</span><div class="bar" style="width:96px"></div></div>
+  <div class="r" style="margin-bottom:0"><span>--space-40 · 160</span><div class="bar" style="width:160px"></div><span style="color:var(--ink-400)">padding vertical de seção</span></div>
+</body>
+</html>

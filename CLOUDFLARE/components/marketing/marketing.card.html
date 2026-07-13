@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Marketing" subtitle="Ticker, Testimonial e TierCard — padrões de campanha" -->
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>body { margin: 0; padding: 14px; background: var(--void-900); font-family: var(--font-body); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+  const { Ticker, Testimonial, TierCard } = NS;
+  function Demo() {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <Ticker tone="flood" duration={22} items={['CDN em 340 cidades', 'Zero cold start', 'Zero Trust sem complexidade', 'Deploy em 1.2s']} />
+        <Testimonial items={[
+          { quote: 'Migramos 40 serviços em um fim de semana. A latência caiu 60%.', author: 'Ana Duarte', role: 'CTO, Nordwind', company: 'NORDWIND' },
+          { quote: 'O WAF bloqueou um ataque de 2 Tbps sem nenhuma ação nossa.', author: 'Rafael Lima', role: 'Head de SRE, Helix Bank', company: 'HELIX' },
+          { quote: 'Servimos inferência a 22 ms do usuário, em três continentes.', author: 'Marta Sousa', role: 'VP Eng, Orbitel', company: 'ORBITEL' },
+        ]} />
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <TierCard name="Tier 3" value="US$ 10k" criteria={['Bootstrapped', 'Até US$ 1M captados']} benefits={['Créditos: US$ 10k', 'Comunidade e eventos']} />
+          <TierCard name="Tier 1" value="US$ 350k" featured criteria={['US$ 5M+ captados']} benefits={['Créditos: US$ 350k', 'Suporte prioritário']} />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+});
+</script>
+</body>
+</html>

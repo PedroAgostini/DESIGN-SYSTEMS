@@ -1,0 +1,23 @@
+<!-- @dsCard group="Effects" viewport="700x150" subtitle="Border radius — xs 4 a full" name="Raios de borda" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-mono); }
+  .row { display: flex; gap: 14px; align-items: flex-end; }
+  .b { width: 92px; height: 72px; background: var(--paper-0); border: 1px solid var(--border-strong); display: flex; align-items: flex-end; padding: 8px 10px; box-sizing: border-box; font-size: 10px; color: var(--ink-600); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="b" style="border-radius:var(--radius-xs)">xs · 4<br>badges</div>
+    <div class="b" style="border-radius:var(--radius-sm)">sm · 8<br>botões</div>
+    <div class="b" style="border-radius:var(--radius-md)">md · 12<br>cards</div>
+    <div class="b" style="border-radius:var(--radius-lg)">lg · 16<br>modais</div>
+    <div class="b" style="border-radius:var(--radius-xl)">xl · 24<br>heros</div>
+    <div class="b" style="border-radius:var(--radius-full);width:72px;height:72px;align-items:center;justify-content:center">full</div>
+  </div>
+</body>
+</html>

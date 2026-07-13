@@ -1,0 +1,46 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Display" subtitle="Card, Badge, Tag, Metric" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-body); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+const { Card, Badge, Tag, Metric } = NS;
+function Demo() {
+  return (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+        <Card interactive>
+          <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}><Badge tone="signal">Novo</Badge><Badge tone="ok" dot>Operacional</Badge></div>
+          <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)', fontSize: 19, letterSpacing: '-0.01em' }}>Meridian Shield</h3>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55 }}>Mitigação de DDoS em segundos, não minutos.</p>
+        </Card>
+        <Card>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
+            <Tag>Edge</Tag><Tag>Zero Trust</Tag><Tag onRemove={() => {}}>WAF</Tag>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}><Badge tone="warn" dot>Degradado</Badge><Badge tone="error" dot>Bloqueado</Badge><Badge>Beta</Badge></div>
+        </Card>
+      </div>
+      <div style={{ display: 'flex', gap: 48 }}>
+        <Metric value={340} label="cidades na malha" />
+        <Metric value={247} unit="bi/dia" label="ameaças bloqueadas" />
+        <Metric value={28} unit="ms" label="latência média" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+});
+</script>
+</body>
+</html>

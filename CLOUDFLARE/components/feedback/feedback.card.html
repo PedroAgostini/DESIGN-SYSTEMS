@@ -1,0 +1,36 @@
+<!-- @dsCard group="Components" viewport="700x290" name="Feedback" subtitle="Alert (4 tons) e Tooltip" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-body); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+const { Alert, Tooltip, Badge } = NS;
+function Demo() {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Alert tone="ok" title="Pronto. Suas alterações já estão na borda." />
+      <Alert tone="info" title="Propagando para 340 cidades…" />
+      <Alert tone="warn" title="Tráfego incomum detectado em 3 rotas." />
+      <Alert tone="error" title="Não conseguimos salvar as alterações.">Suas edições continuam aqui — tente novamente.</Alert>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', paddingTop: 6 }}>
+        <Tooltip content="Tempo até o primeiro byte"><Badge>TTFB</Badge></Tooltip>
+        <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>← hover para tooltip</span>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+});
+</script>
+</body>
+</html>

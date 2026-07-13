@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" viewport="700x330" name="Forms" subtitle="Input, Select, Checkbox, Radio, Switch" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-body); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+const { Input, Select, Checkbox, Radio, Switch } = NS;
+function Demo() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 24px' }}>
+      <Input label="Domínio" prefix="https://" mono placeholder="app.exemplo.com" hint="Aponte o DNS para a malha Meridian." />
+      <Input label="E-mail corporativo" type="email" defaultValue="ana@exemplo" error="Informe um e-mail válido." />
+      <Select label="Região primária" options={['Automático (Anycast)', 'América do Sul', 'Europa', 'Ásia-Pacífico']} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 26 }}>
+        <Checkbox label="Ativar WAF gerenciado" defaultChecked />
+        <Checkbox label="Cache agressivo" />
+        <Checkbox label="Opção indisponível" disabled />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <Radio name="plan" value="pro" label="Pro — US$ 24/mês" defaultChecked />
+        <Radio name="plan" value="biz" label="Business — US$ 240/mês" />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <Switch label="Mitigação automática" defaultChecked />
+        <Switch label="Modo de manutenção" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Effects" viewport="700x170" subtitle="Sombras discretas + glow de dados" name="Sombras" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px 20px; background: var(--paper-100); font-family: var(--font-mono); }
+  .row { display: flex; gap: 18px; }
+  .s { flex: 1; height: 88px; background: var(--paper-0); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; align-items: flex-end; padding: 10px 12px; box-sizing: border-box; font-size: 10px; color: var(--ink-600); }
+  .dark { background: var(--void-850); color: var(--fog-300); border-color: rgba(185,193,206,0.14); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="s" style="box-shadow:var(--shadow-sm)">--shadow-sm<br>inputs, chips</div>
+    <div class="s" style="box-shadow:var(--shadow-md)">--shadow-md<br>cards hover</div>
+    <div class="s" style="box-shadow:var(--shadow-lg)">--shadow-lg<br>modais, mega menu</div>
+    <div class="s dark" style="box-shadow:var(--shadow-glow)">--shadow-glow<br>nós de rede (Signal)</div>
+    <div class="s dark" style="box-shadow:var(--shadow-glow-pulse)">--shadow-glow-pulse<br>dados (Pulse)</div>
+  </div>
+</body>
+</html>

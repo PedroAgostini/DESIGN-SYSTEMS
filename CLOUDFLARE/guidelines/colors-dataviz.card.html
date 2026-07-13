@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x190" subtitle="Ramp categórico --viz-1..5 + semântica de mapas" name="Dataviz" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; font-family: var(--font-mono); background: var(--void-900); color: var(--fog-300); }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 84px; margin-bottom: 12px; }
+  .bar { flex: 1; border-radius: 4px 4px 0 0; }
+  .legend { display: flex; gap: 18px; font-size: 10px; letter-spacing: 0.05em; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+  <div class="bars">
+    <div class="bar" style="height:100%;background:var(--viz-1)"></div>
+    <div class="bar" style="height:78%;background:var(--viz-2)"></div>
+    <div class="bar" style="height:62%;background:var(--viz-3)"></div>
+    <div class="bar" style="height:46%;background:var(--viz-4)"></div>
+    <div class="bar" style="height:32%;background:var(--viz-5)"></div>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--signal-500)"></span>nó de presença</span>
+    <span><span class="dot" style="background:var(--pulse-400)"></span>tráfego legítimo</span>
+    <span><span class="dot" style="background:var(--ember-500)"></span>ameaça bloqueada</span>
+    <span><span class="dot" style="background:var(--fog-700)"></span>grade / mapa</span>
+  </div>
+</body>
+</html>

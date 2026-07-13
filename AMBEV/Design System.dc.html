@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F6EEDF; -webkit-font-smoothing: antialiased; }
+  a { color: #B4551F; text-decoration: none; }
+  a:hover { color: #D97E1F; }
+  @keyframes rise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-140px) translateX(8px); opacity: 0; } }
+  @keyframes riseB { 0% { transform: translateY(0) translateX(0); opacity: 0; } 15% { opacity: .6; } 100% { transform: translateY(-120px) translateX(-10px); opacity: 0; } }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes waveSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes pourIn { 0% { transform: translateY(24px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes slideBar { 0% { left: 0; } 50% { left: calc(100% - 24px); } 100% { left: 0; } }
+  @keyframes fizzPop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</helmet>
+
+<div style="font-family: Archivo, sans-serif; color: #2A1B10; background: #F6EEDF; min-height: 100vh;">
+
+  <!-- ============ CAPA ============ -->
+  <div data-screen-label="Capa" style="position: relative; overflow: hidden; padding: 96px 64px 80px; border-bottom: 1px solid #E4D6BE;">
+    <div style="position: absolute; inset: 0; pointer-events: none;">
+      <span style="position: absolute; left: 12%; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: #D97E1F; opacity: 0; animation: rise 4s linear infinite;"></span>
+      <span style="position: absolute; left: 22%; bottom: 0; width: 6px; height: 6px; border-radius: 50%; background: #F2B84B; opacity: 0; animation: riseB 5s linear 1s infinite;"></span>
+      <span style="position: absolute; left: 78%; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: #D97E1F; opacity: 0; animation: rise 4.5s linear .6s infinite;"></span>
+      <span style="position: absolute; left: 88%; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: #B4551F; opacity: 0; animation: riseB 5.5s linear 2s infinite;"></span>
+      <span style="position: absolute; left: 55%; bottom: 0; width: 7px; height: 7px; border-radius: 50%; background: #F2B84B; opacity: 0; animation: rise 6s linear 1.4s infinite;"></span>
+    </div>
+    <div style="max-width: 1280px; margin: 0 auto; animation: pourIn .7s cubic-bezier(0.22,1,0.36,1) both;">
+      <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #6B5540; margin-bottom: 24px;">Design System v1.0 — Julho 2026</div>
+      <div data-split-chars style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 96px; line-height: .95; letter-spacing: -0.03em; margin: 0;">ambra<span style="color:#D97E1F;">.</span></div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; color: #6B5540; margin-top: 16px;">Cervejaria brasileira — o calor do encontro</div>
+      <div style="display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: #D97E1F; color: #2A1B10; padding: 8px 18px; border-radius: 999px;">Vibrante</span>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid #2A1B10; padding: 8px 18px; border-radius: 999px;">Artesanal</span>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; background: #F2B84B; color: #2A1B10; padding: 8px 18px; border-radius: 999px;">Motion-first</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 MARCA ============ -->
+  <div data-screen-label="01 Marca" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">01 — Marca</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">Wordmark</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Wordmark conceitual original. Arco superior em mono + "ambra" em Bricolage 800 com ponto-bolha âmbar. Área de proteção: altura do "a".</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .38em; text-transform: uppercase; color: #6B5540;">Cervejaria Brasileira</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -0.03em; position: relative;">ambr<span style="position: relative;">a<span style="position: absolute; top: 6px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #D97E1F; animation: floaty 3s ease-in-out infinite;"></span></span></div>
+      </div>
+      <div style="background: #1C120A; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .38em; text-transform: uppercase; color: #C9B492;">Cervejaria Brasileira</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -0.03em; color: #F6EEDF; position: relative;">ambr<span style="position: relative;">a<span style="position: absolute; top: 6px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #F0A03C; animation: floaty 3s ease-in-out 1.5s infinite;"></span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 02 COR ============ -->
+  <div data-screen-label="02 Cor" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">02 — Cor</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">Âmbar &amp; malte sobre creme</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Proporção 70 / 20 / 10. Âmbar é a única cor de ação; cobre aparece só em hover e estados.</p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #F6EEDF;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Creme</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#F6EEDF</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #2A1B10;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Malte</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#2A1B10</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #D97E1F;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Âmbar</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#D97E1F · ação</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #B4551F;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Cobre</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#B4551F · hover</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #F2B84B;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Ouro</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#F2B84B · realce</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #6B5540;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Malte suave</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#6B5540 · texto 2º</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #1C120A;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Stout</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#1C120A · dark bg</div></div>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E4D6BE;">
+        <div style="height: 110px; background: #F0A03C;"></div>
+        <div style="background: #FFF9ED; padding: 14px 16px;"><div style="font-weight: 600; font-size: 15px;">Âmbar vivo</div><div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">#F0A03C · ação dark</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 03 TIPOGRAFIA ============ -->
+  <div data-screen-label="03 Tipografia" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">03 — Tipografia</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Bricolage · Archivo · Spline Mono</h2>
+    <div style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 28px; padding: 48px; display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid #E4D6BE; padding-bottom: 28px;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540; min-width: 150px;">display-xl · 96/0.95</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 96px; line-height: .95; letter-spacing: -0.03em;">Gelada</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid #E4D6BE; padding-bottom: 28px;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540; min-width: 150px;">h1 · 44/1.05</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em;">Feita para a mesa cheia</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid #E4D6BE; padding-bottom: 28px;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540; min-width: 150px;">h3 · 24/1.3</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 24px;">Puro malte, zero pressa</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid #E4D6BE; padding-bottom: 28px;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540; min-width: 150px;">body-lg · 19/1.6</span>
+        <span style="font-size: 19px; line-height: 1.6; max-width: 56ch;">Cerveja boa é a que reúne. Fermentamos devagar, servimos gelado e brindamos alto — do litoral ao cerrado.</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 24px;">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540; min-width: 150px;">label · 13 mono</span>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F;">01 — Nossas cervejas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 04 BOTÕES / BADGES / FORMS ============ -->
+  <div data-screen-label="04 Componentes base" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">04 — Botões, badges &amp; formulários</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Interações base</h2>
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;">
+      <div style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 28px;">
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+          <button style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; color: #2A1B10; background: #D97E1F; border: none; border-radius: 999px; padding: 15px 32px; cursor: pointer; transition: all .35s cubic-bezier(0.22,1,0.36,1);" style-hover="background: #B4551F; color: #F6EEDF; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42,27,16,.2);">Peça a sua</button>
+          <button style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; color: #2A1B10; background: transparent; border: 2px solid #2A1B10; border-radius: 999px; padding: 13px 30px; cursor: pointer; transition: all .35s cubic-bezier(0.22,1,0.36,1);" style-hover="background: #2A1B10; color: #F6EEDF;">Nossa história</button>
+          <a href="#" style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; color: #B4551F; display: inline-flex; align-items: center; gap: 8px; border-bottom: 2px solid transparent; padding-bottom: 2px; transition: all .2s;" style-hover="border-bottom-color: #D97E1F; gap: 12px;">Conhecer →</a>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: #D97E1F; color: #2A1B10; padding: 7px 16px; border-radius: 999px; animation: fizzPop 3s cubic-bezier(0.34,1.56,0.64,1) infinite;">Novidade</span>
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid #6B5540; color: #6B5540; padding: 7px 16px; border-radius: 999px;">Pilsen</span>
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: #F2B84B; color: #2A1B10; padding: 7px 16px; border-radius: 999px;">★ Premiada</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; max-width: 380px;">
+          <label style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B5540;">Seu e-mail</label>
+          <input placeholder="nome@email.com" style="font-family: Archivo, sans-serif; font-size: 16px; height: 56px; border-radius: 8px; border: 1.5px solid #E4D6BE; background: #F6EEDF; padding: 0 18px; color: #2A1B10; outline: none; transition: border-color .2s;" style-focus="border-color: #D97E1F; box-shadow: 0 0 0 3px rgba(217,126,31,.25);">
+        </div>
+      </div>
+      <div style="background: #1C120A; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 28px;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C9B492;">Tema Stout</div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+          <button style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; color: #1C120A; background: #F0A03C; border: none; border-radius: 999px; padding: 15px 32px; cursor: pointer; transition: all .35s cubic-bezier(0.22,1,0.36,1);" style-hover="background: #E06A2B; transform: translateY(-2px);">Peça a sua</button>
+          <button style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; color: #F6EEDF; background: transparent; border: 2px solid #F6EEDF; border-radius: 999px; padding: 13px 30px; cursor: pointer; transition: all .35s cubic-bezier(0.22,1,0.36,1);" style-hover="background: #F6EEDF; color: #1C120A;">Nossa história</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C9B492;">Seu e-mail</label>
+          <input placeholder="nome@email.com" style="font-family: Archivo, sans-serif; font-size: 16px; height: 56px; border-radius: 8px; border: 1.5px solid #46311E; background: #2E1E11; padding: 0 18px; color: #F6EEDF; outline: none; transition: border-color .2s;" style-focus="border-color: #F0A03C; box-shadow: 0 0 0 3px rgba(240,160,60,.25);">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 05 CARDS DE PRODUTO ============ -->
+  <div data-screen-label="05 Cards de produto" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">05 — Cards de produto</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">Cervejas</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Cards fotográficos full-bleed: arraste a foto autorizada de cada produto para o slot (persiste ao recarregar). Nome em display no rodapé, tilt 3D e entrada em stagger no scroll.</p>
+    <div data-cards-grid style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; perspective: 1400px;">
+      <sc-for list="{{ beers }}" as="beer" hint-placeholder-count="3">
+        <div data-tilt-card style="position: relative; transform-style: preserve-3d; background: {{ beer.art }}; border-radius: 28px; overflow: hidden; aspect-ratio: 3 / 4.2; cursor: pointer; box-shadow: 0 2px 8px rgba(42,27,16,.08);">
+          <div style="position: absolute; inset: 0; --is-placeholder-color: {{ beer.slotInk }}; --is-placeholder-strong: {{ beer.slotInkStrong }}; --is-ring-color: {{ beer.slotRing }};">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ beer.slotId }}" shape="rect" placeholder="{{ beer.ph }}" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg, rgba(20,12,5,0) 0%, rgba(20,12,5,.55) 100%); pointer-events: none;"></div>
+          <div style="position: absolute; left: 26px; right: 26px; bottom: 22px; pointer-events: none; display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,249,237,.8);">{{ beer.style }} · {{ beer.specs }}</span>
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: #FFF9ED; text-shadow: 0 2px 16px rgba(20,12,5,.4);">{{ beer.name }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ 06 MOSAICO ============ -->
+  <div data-screen-label="06 Mosaico" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">06 — Mosaico de marca</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">Galeria viva</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Bento de fotos em cantos generosos — detalhe de rótulo, espuma, bastidores e cenário. Arraste as fotos autorizadas para os slots.</p>
+    <div data-reveal style="display: grid; grid-template-columns: 1.1fr 1fr 1.1fr 1fr; grid-template-rows: 216px 216px; gap: 16px;">
+      <div data-parallax="-22" style="position: relative; grid-row: span 2; border-radius: 24px; overflow: hidden;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mosaic-rotulo" shape="rect" placeholder="Detalhe do rótulo" hint-size="100%,100%"></x-import>
+      </div>
+      <div data-parallax="16" style="position: relative; border-radius: 24px; overflow: hidden;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mosaic-espuma" shape="rect" placeholder="Close da espuma" hint-size="100%,100%"></x-import>
+      </div>
+      <div data-parallax="-14" style="position: relative; grid-row: span 2; border-radius: 24px; overflow: hidden;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mosaic-engradado" shape="rect" placeholder="Bastidores / engradados" hint-size="100%,100%"></x-import>
+      </div>
+      <div data-parallax="24" style="position: relative; grid-row: span 2; border-radius: 24px; overflow: hidden;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mosaic-cenario" shape="rect" placeholder="Produto no cenário" hint-size="100%,100%"></x-import>
+      </div>
+      <div data-parallax="-18" style="position: relative; border-radius: 24px; overflow: hidden;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="mosaic-brinde" shape="rect" placeholder="Ilustração do brinde" hint-size="100%,100%"></x-import>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 07 MANIFESTO ============ -->
+  <div data-screen-label="07 Manifesto" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">07 — Manifesto</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Imagem + painel de marca</h2>
+    <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: stretch;">
+      <div data-reveal style="position: relative; border-radius: 28px; overflow: hidden; min-height: 440px;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="manifesto-foto" shape="rect" placeholder="Foto de campanha — família de produtos" hint-size="100%,100%"></x-import>
+        <span style="position: absolute; top: 16px; left: 16px; writing-mode: vertical-rl; font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; background: #FFF9ED; color: #2A1B10; padding: 10px 5px; border-radius: 6px; pointer-events: none;">Aprecie com moderação</span>
+      </div>
+      <div data-reveal style="background: #B4551F; color: #FFF9ED; border-radius: 28px; padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; gap: 18px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em;">A ambrosidade que só a mesa cheia tem</div>
+        <p style="font-size: 16px; line-height: 1.65; margin: 0; color: rgba(255,249,237,.92);">Nenhuma cerveja nasce sozinha. A nossa nasceu no balcão, cresceu na roda de amigos e aprendeu com cada brinde. Gostamos do que é comum — o churrasco de domingo, o gol da seleção, o "só mais uma". É desse cotidiano partilhado que a ambra é feita, gelada e sem pressa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 08 FICHA TÉCNICA ============ -->
+  <div data-screen-label="08 Ficha técnica" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">08 — Ficha técnica do produto</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Características</h2>
+    <div data-reveal style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 0;">
+      <div style="padding-right: 36px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .01em;">Ambra Pilsen</div>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #2A1B10;">
+          <li>Maltes selecionados de maltaria própria.</li>
+          <li>Fermentação lenta, a frio.</li>
+          <li>Não pasteurizada: sabor de chope.</li>
+          <li>Na mesa dos brasileiros desde 1999.</li>
+        </ul>
+        <a href="#" style="font-weight: 600; font-size: 15px; color: #B4551F; text-decoration: underline; text-underline-offset: 3px;" style-hover="color: #D97E1F;">Onde comprar</a>
+      </div>
+      <div style="border-left: 1.5px dashed #B4551F; padding: 0 28px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase;">Corpo: (2)</div>
+        <div style="display: flex; gap: 6px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#2A1B10"><rect x="6" y="9" width="12" height="11" rx="2.5"></rect><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#2A1B10" stroke-width="1.8"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#2A1B10"><rect x="6" y="9" width="12" height="11" rx="2.5"></rect><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#2A1B10" stroke-width="1.8"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.6"><rect x="6.8" y="9.8" width="10.4" height="9.4" rx="2"></rect><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.6"><rect x="6.8" y="9.8" width="10.4" height="9.4" rx="2"></rect><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.6"><rect x="6.8" y="9.8" width="10.4" height="9.4" rx="2"></rect><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+        </div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase; margin-top: 10px;">Estilo:<br>Pilsen</div>
+      </div>
+      <div style="border-left: 1.5px dashed #B4551F; padding: 0 28px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase;">Ingredientes</div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><path d="M12 3.5c3 4 5.5 6.5 5.5 9.5a5.5 5.5 0 1 1-11 0c0-3 2.5-5.5 5.5-9.5z"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Água</span></div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><ellipse cx="12" cy="13" rx="4.2" ry="7"></ellipse><path d="M12 6v14M8.5 10.5c1-.8 2.3-1.2 3.5-1.2s2.5.4 3.5 1.2"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Malte</span></div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><path d="M12 4c2.5 2 4 5.5 4 9s-1.5 6-4 7c-2.5-1-4-3.5-4-7s1.5-7 4-9z"></path><path d="M12 8v9M9.2 11h5.6M9.5 14.5h5"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Milho</span></div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><path d="M12 4l4.5 4-1 5-3.5 7-3.5-7-1-5z"></path><path d="M8.5 11h7M9.5 14h5"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Lúpulo</span></div>
+      </div>
+      <div style="border-left: 1.5px dashed #B4551F; padding-left: 28px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase;">Harmonização</div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><circle cx="9" cy="10" r="3.2"></circle><circle cx="15.5" cy="12.5" r="2.6"></circle><circle cx="11" cy="16" r="2.4"></circle></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Mix de castanhas</span></div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><path d="M4 15l16-6v9H4z"></path><circle cx="9" cy="14.5" r="1.1"></circle><circle cx="14" cy="13" r="1.1"></circle><circle cx="16.5" cy="15.5" r="1.1"></circle></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Queijo coalho</span></div>
+        <div style="display: flex; align-items: center; gap: 12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1B10" stroke-width="1.7"><path d="M4 12c3-4 7-5.5 11-4l5 4-5 4c-4 1.5-8 0-11-4z"></path><circle cx="15" cy="11" r=".9" fill="#2A1B10"></circle></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 15px; text-transform: uppercase;">Iscas de peixe</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 09 CULTURA ============ -->
+  <div data-screen-label="09 Cultura" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">09 — Cultura</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Onde a marca vive</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <sc-for list="{{ culturas }}" as="c" hint-placeholder-count="3">
+        <div data-reveal style="border-radius: 28px; overflow: hidden; background: #FFF9ED; border: 1px solid #E4D6BE; display: flex; flex-direction: column;">
+          <div style="position: relative; height: 320px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ c.slotId }}" shape="rect" placeholder="{{ c.ph }}" hint-size="100%,320px"></x-import>
+          </div>
+          <div style="background: #D97E1F; padding: 20px; text-align: center;">
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .04em; text-transform: uppercase; color: #2A1B10;">{{ c.label }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ 10 PORTFÓLIO ============ -->
+  <div data-screen-label="10 Portfólio" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">10 — Portfólio</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 40px; max-width: 12ch;">Conheça nosso portfólio</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <sc-for list="{{ portfolio }}" as="p" hint-placeholder-count="4">
+        <div data-reveal style="position: relative; background: {{ p.bg }}; border-radius: 28px; overflow: hidden; height: 380px;">
+          <div style="position: absolute; top: 28px; left: 28px; right: 28px; z-index: 2; pointer-events: none;">
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; color: {{ p.ink }};">{{ p.title }}</span>
+          </div>
+          <div style="position: absolute; left: 24px; right: 24px; top: 96px; bottom: 0; --is-placeholder-color: {{ p.slotInk }}; --is-placeholder-strong: {{ p.slotInkStrong }}; --is-ring-color: {{ p.slotRing }};">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ p.slotId }}" shape="rect" placeholder="{{ p.ph }}" hint-size="100%,100%"></x-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ 11 NAV + FOOTER ============ -->
+  <div data-screen-label="11 Navegação e footer" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">11 — Navegação &amp; footer</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Estrutura da página</h2>
+    <div style="border: 1px solid #E4D6BE; border-radius: 28px; overflow: hidden;">
+      <div style="height: 80px; background: rgba(255,249,237,.9); backdrop-filter: blur(8px); border-bottom: 1px solid #E4D6BE; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;">
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em;">ambra<span style="color:#D97E1F;">.</span></div>
+        <div style="display: flex; gap: 32px; align-items: center;">
+          <a href="#" style="font-weight: 500; font-size: 15px; color: #2A1B10; border-bottom: 3px solid #D97E1F; padding-bottom: 4px;">Cervejas</a>
+          <a href="#" style="font-weight: 500; font-size: 15px; color: #6B5540; border-bottom: 3px solid transparent; padding-bottom: 4px; transition: all .2s;" style-hover="color: #2A1B10; border-bottom-color: #D97E1F;">História</a>
+          <a href="#" style="font-weight: 500; font-size: 15px; color: #6B5540; border-bottom: 3px solid transparent; padding-bottom: 4px; transition: all .2s;" style-hover="color: #2A1B10; border-bottom-color: #D97E1F;">Sustentabilidade</a>
+          <button style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 15px; color: #2A1B10; background: #D97E1F; border: none; border-radius: 999px; padding: 12px 24px; cursor: pointer; transition: all .35s;" style-hover="background: #B4551F; color: #F6EEDF;">Onde encontrar</button>
+        </div>
+      </div>
+      <div style="background: #2A1B10; padding: 56px 40px 0; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 40px;">
+          <div style="color: #C9B492; font-size: 15px; line-height: 1.6; max-width: 36ch;">Fermentada devagar, servida gelada. Feita no Brasil desde sempre.</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #F0A03C;">Mapa</span>
+            <a href="#" style="color: #F6EEDF; font-size: 15px;" style-hover="color: #F0A03C;">Cervejas</a>
+            <a href="#" style="color: #F6EEDF; font-size: 15px;" style-hover="color: #F0A03C;">História</a>
+            <a href="#" style="color: #F6EEDF; font-size: 15px;" style-hover="color: #F0A03C;">Imprensa</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #F0A03C;">Social</span>
+            <a href="#" style="color: #F6EEDF; font-size: 15px;" style-hover="color: #F0A03C;">Instagram</a>
+            <a href="#" style="color: #F6EEDF; font-size: 15px;" style-hover="color: #F0A03C;">YouTube</a>
+          </div>
+        </div>
+        <div style="border-top: 1px solid #46311E; padding: 14px 0; overflow: hidden; white-space: nowrap;">
+          <div data-marquee="40" style="display: inline-flex; gap: 32px; animation: marquee 40s linear infinite;">
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C9B492;">Aprecie com moderação ● Venda proibida para menores de 18 anos ● Aprecie com moderação ● Venda proibida para menores de 18 anos ●</span>
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C9B492;">Aprecie com moderação ● Venda proibida para menores de 18 anos ● Aprecie com moderação ● Venda proibida para menores de 18 anos ●</span>
+          </div>
+        </div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 180px; line-height: .7; letter-spacing: -0.03em; color: #F6EEDF; opacity: .12; text-align: center; margin-top: 24px;">ambra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 07 TIMELINE ============ -->
+  <div data-screen-label="12 Timeline" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 0;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">12 — Timeline de história</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Nossa história</h2>
+    <div style="position: relative; padding-left: 40px; display: flex; flex-direction: column; gap: 48px;">
+      <div data-tl-line style="position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; background: linear-gradient(#D97E1F, #E4D6BE); border-radius: 2px;"></div>
+      <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="3">
+        <div data-tl-item style="position: relative;">
+          <span data-tl-node style="position: absolute; left: -40px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: #D97E1F; border: 4px solid #F6EEDF; box-shadow: 0 0 0 1.5px #D97E1F;"></span>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.02em; color: #D97E1F;">{{ m.year }}</div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 24px; margin-top: 6px;">{{ m.title }}</div>
+          <div style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 56ch; margin-top: 6px;">{{ m.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ 08 MARQUEE ============ -->
+  <div data-screen-label="13 Marquee" style="padding: 96px 0 0;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 64px;">
+      <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">13 — Marcas</div>
+      <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">Grade de marcas</h2>
+      <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Tiles quadrados em cores da paleta, um por marca — arraste o logo autorizado para o centro de cada um.</p>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 96px;">
+        <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
+          <div data-pop style="position: relative; aspect-ratio: 1 / 1; background: {{ m.bg }}; border: 1px solid {{ m.border }}; border-radius: 28px; overflow: hidden; transition: transform .35s cubic-bezier(0.22,1,0.36,1);" style-hover="transform: translateY(-6px) rotate(-1deg);">
+            <div style="position: absolute; inset: 18%; --is-placeholder-color: {{ m.slotInk }}; --is-placeholder-strong: {{ m.slotInkStrong }}; --is-ring-color: {{ m.slotRing }};">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ m.slotId }}" shape="rect" fit="contain" placeholder="{{ m.ph }}" hint-size="100%,100%"></x-import>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 40px;">Fita contínua</h2>
+    </div>
+    <div style="background: #D97E1F; padding: 22px 0; overflow: hidden; white-space: nowrap; transform: rotate(-1.2deg); margin: 0 -12px;">
+      <div data-marquee="28" style="display: inline-flex; gap: 40px; animation: marquee 28s linear infinite;">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; color: #2A1B10;">Pilsen ● IPA Tropical ● Lager Puro Malte ● Weiss de Verão ● Stout Cacau ● Session Citrus ●</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; color: #2A1B10;">Pilsen ● IPA Tropical ● Lager Puro Malte ● Weiss de Verão ● Stout Cacau ● Session Citrus ●</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 09 MOTION ============ -->
+  <div data-screen-label="14 Motion" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px 128px;">
+    <div style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F; margin-bottom: 12px;">14 — Motion</div>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.02em; margin: 0 0 12px;">A física da cerveja</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #6B5540; max-width: 68ch; margin: 0 0 40px;">Duas curvas: <strong>pour</strong> cubic-bezier(0.22, 1, 0.36, 1) para entradas e <strong>fizz</strong> cubic-bezier(0.34, 1.56, 0.64, 1) para micro-interações. Loops só com transform/opacity.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <div style="background: #1C120A; border-radius: 16px; padding: 32px; position: relative; overflow: hidden; min-height: 220px;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #F0A03C;">Carbonatação</div>
+        <span style="position: absolute; left: 20%; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: #F0A03C; opacity: 0; animation: rise 3.5s linear infinite;"></span>
+        <span style="position: absolute; left: 45%; bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: #F6EEDF; opacity: 0; animation: riseB 4.5s linear 1s infinite;"></span>
+        <span style="position: absolute; left: 70%; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: #E06A2B; opacity: 0; animation: rise 5s linear 2s infinite;"></span>
+        <span style="position: absolute; left: 85%; bottom: 0; width: 6px; height: 6px; border-radius: 50%; background: #F0A03C; opacity: 0; animation: riseB 4s linear .5s infinite;"></span>
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #C9B492; position: absolute; bottom: 24px;">loop 3–5s · heros e cards</div>
+      </div>
+      <div style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 16px; padding: 32px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F;">Ease pour</div>
+        <div style="position: relative; height: 40px;">
+          <span style="position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #D97E1F; animation: slideBar 2.6s cubic-bezier(0.22,1,0.36,1) infinite;"></span>
+          <span style="position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: #E4D6BE;"></span>
+        </div>
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">(0.22, 1, 0.36, 1) · reveals</div>
+      </div>
+      <div style="background: #FFF9ED; border: 1px solid #E4D6BE; border-radius: 16px; padding: 32px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4551F;">Ease fizz</div>
+        <div style="position: relative; height: 40px;">
+          <span style="position: absolute; left: 0; top: 8px; width: 24px; height: 24px; border-radius: 6px; background: #B4551F; animation: slideBar 2.6s cubic-bezier(0.34,1.56,0.64,1) infinite;"></span>
+          <span style="position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: #E4D6BE;"></span>
+        </div>
+        <div style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #6B5540;">(0.34, 1.56, 0.64, 1) · micro</div>
+      </div>
+    </div>
+    <div style="margin-top: 40px; font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #6B5540; border-top: 1px solid #E4D6BE; padding-top: 24px;">Spec completo em <strong>Design System.md</strong> · prefers-reduced-motion desliga todos os loops.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._wait = setInterval(() => {
+      if (window.gsap && window.ScrollTrigger) { clearInterval(this._wait); this.initGsap(); }
+    }, 100);
+  }
+  componentWillUnmount() { clearInterval(this._wait); }
+  initGsap() {
+    if (this._inited) return;
+    this._inited = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+    const cards = Array.from(document.querySelectorAll('[data-tilt-card]'));
+    cards.forEach((card) => {
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+      const sc = gsap.quickTo(card, 'scale', { duration: 0.4, ease: 'power3.out' });
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 12);
+        rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
+      });
+      card.addEventListener('mouseenter', () => { sc(1.02); });
+      card.addEventListener('mouseleave', () => { rx(0); ry(0); sc(1); });
+      const fl = card.querySelector('[data-float]');
+      if (fl) gsap.to(fl, { y: -10, rotation: 1.5, duration: 2.4 + Math.random(), yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      card.querySelectorAll('[data-bub]').forEach((b) => {
+        const d = 2.6 + Math.random() * 2;
+        const tl = gsap.timeline({ repeat: -1, delay: Math.random() * 2.5 });
+        tl.fromTo(b, { y: 0, x: 0 }, { y: -190, x: (Math.random() - 0.5) * 30, duration: d, ease: 'none' }, 0)
+          .fromTo(b, { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, 0)
+          .to(b, { opacity: 0, duration: 0.6 }, d - 0.6);
+      });
+    });
+    gsap.from(cards, {
+      y: 90, opacity: 0, rotation: (i) => (i - 1) * 4, duration: 1.1, ease: 'power4.out', stagger: 0.14,
+      scrollTrigger: { trigger: '[data-cards-grid]', start: 'top 82%' }
+    });
+    // Reveal "pour": clip + lift
+    gsap.utils.toArray('[data-reveal]').forEach((el) => {
+      gsap.fromTo(el,
+        { y: 70, opacity: 0, clipPath: 'inset(16% 4% 4% 4% round 28px)' },
+        { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.25, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    // Wordmark da capa: entrada letra a letra
+    const split = document.querySelector('[data-split-chars]');
+    if (split && !split.hasAttribute('data-split-done')) {
+      split.setAttribute('data-split-done', '');
+      const parts = [];
+      Array.from(split.childNodes).forEach((n) => {
+        if (n.nodeType === 3) {
+          n.textContent.split('').forEach((ch) => {
+            const s = document.createElement('span');
+            s.textContent = ch; s.style.display = 'inline-block'; s.setAttribute('data-ch', '');
+            parts.push(s);
+          });
+        } else if (n.nodeType === 1) {
+          n.style.display = 'inline-block'; n.setAttribute('data-ch', ''); parts.push(n);
+        }
+      });
+      split.textContent = '';
+      parts.forEach((s) => split.appendChild(s));
+      gsap.from(parts, { yPercent: 115, opacity: 0, rotation: 5, duration: 1.1, ease: 'power4.out', stagger: 0.05, delay: 0.1 });
+    }
+    // Parallax do mosaico
+    gsap.utils.toArray('[data-parallax]').forEach((el) => {
+      const v = parseFloat(el.getAttribute('data-parallax')) || -20;
+      gsap.fromTo(el, { y: -v }, { y: v, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+    });
+    // Tiles de marca: pop em stagger (fizz)
+    gsap.set('[data-pop]', { opacity: 0 });
+    window.ScrollTrigger.batch('[data-pop]', {
+      start: 'top 92%',
+      onEnter: (els) => gsap.fromTo(els,
+        { scale: 0.7, opacity: 0, y: 44, rotation: () => (Math.random() - 0.5) * 8 },
+        { scale: 1, opacity: 1, y: 0, rotation: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.09, overwrite: true })
+    });
+    // Timeline: linha desenha com scrub, nós estouram, itens deslizam
+    const tlLine = document.querySelector('[data-tl-line]');
+    if (tlLine) {
+      gsap.fromTo(tlLine, { scaleY: 0, transformOrigin: 'top center' }, { scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: tlLine.parentElement, start: 'top 78%', end: 'bottom 55%', scrub: 1 } });
+    }
+    gsap.utils.toArray('[data-tl-node]').forEach((n) => {
+      gsap.from(n, { scale: 0, duration: 0.7, ease: 'back.out(2.6)', scrollTrigger: { trigger: n, start: 'top 84%' } });
+    });
+    gsap.utils.toArray('[data-tl-item]').forEach((it) => {
+      gsap.from(it.children[1] ? Array.from(it.children).slice(1) : it, { x: -56, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.08,
+        scrollTrigger: { trigger: it, start: 'top 85%' } });
+    });
+    // Marquees reativos à velocidade do scroll
+    document.querySelectorAll('[data-marquee]').forEach((el) => {
+      el.style.animation = 'none';
+      const dur = parseFloat(el.getAttribute('data-marquee')) || 30;
+      const tween = gsap.to(el, { xPercent: -50, repeat: -1, ease: 'none', duration: dur });
+      let settle;
+      window.ScrollTrigger.create({
+        trigger: el, start: 'top bottom', end: 'bottom top',
+        onUpdate: (self) => {
+          tween.timeScale(gsap.utils.clamp(1, 4.5, 1 + Math.abs(self.getVelocity()) / 450));
+          clearTimeout(settle);
+          settle = setTimeout(() => gsap.to(tween, { timeScale: 1, duration: 1.1, ease: 'power2.out' }), 140);
+        }
+      });
+    });
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+      const qx = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3.out' });
+      const qy = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3.out' });
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        qx((e.clientX - (r.left + r.width / 2)) * 0.35);
+        qy((e.clientY - (r.top + r.height / 2)) * 0.35);
+      });
+      btn.addEventListener('mouseleave', () => { qx(0); qy(0); });
+    });
+  }
+  renderVals() {
+    return {
+      beers: [
+        { name: "Ambra Pilsen", style: "Pilsen", specs: "4.5% · 350ml", slotId: "beer-pilsen", ph: "Arraste a foto — Ambra Pilsen",
+          art: "radial-gradient(130% 110% at 50% 0%, #F8D178 0%, #E8A93A 55%, #D08722 100%)",
+          slotInk: "rgba(42,27,16,.75)", slotInkStrong: "rgba(42,27,16,.95)", slotRing: "rgba(42,27,16,.35)" },
+        { name: "Tropical IPA", style: "IPA", specs: "6.2% · 473ml", slotId: "beer-ipa", ph: "Arraste a foto — Tropical IPA",
+          art: "radial-gradient(130% 110% at 50% 0%, #EE9C40 0%, #C96A24 55%, #9E4A19 100%)",
+          slotInk: "rgba(255,243,223,.9)", slotInkStrong: "#FFF3DF", slotRing: "rgba(255,243,223,.45)" },
+        { name: "Stout Cacau", style: "Stout", specs: "5.8% · 350ml", slotId: "beer-stout", ph: "Arraste a foto — Stout Cacau",
+          art: "radial-gradient(130% 110% at 50% 0%, #4A2E17 0%, #241609 60%, #170F08 100%)",
+          slotInk: "rgba(246,238,223,.9)", slotInkStrong: "#F6EEDF", slotRing: "rgba(246,238,223,.45)" }
+      ],
+      marcas: (() => {
+        const dark = { slotInk: "rgba(246,238,223,.85)", slotInkStrong: "#F6EEDF", slotRing: "rgba(246,238,223,.4)" };
+        const light = { slotInk: "rgba(42,27,16,.7)", slotInkStrong: "rgba(42,27,16,.95)", slotRing: "rgba(42,27,16,.35)" };
+        return [
+          { bg: "#FFF9ED", border: "#E4D6BE", ...light },
+          { bg: "#33502E", border: "#33502E", ...dark },
+          { bg: "#F2B84B", border: "#F2B84B", ...light },
+          { bg: "#B4551F", border: "#B4551F", ...dark },
+          { bg: "#D97E1F", border: "#D97E1F", ...light },
+          { bg: "#2A1B10", border: "#2A1B10", ...dark },
+          { bg: "#FFF9ED", border: "#E4D6BE", ...light },
+          { bg: "#2B4C8C", border: "#2B4C8C", ...dark }
+        ].map((t, i) => ({ ...t, slotId: "brand-" + (i + 1), ph: "Logo — marca " + (i + 1) }));
+      })(),
+      culturas: [
+        { label: "Futebol", slotId: "cult-futebol", ph: "Foto — ativação no futebol" },
+        { label: "Carnaval", slotId: "cult-carnaval", ph: "Foto — bloco de carnaval" },
+        { label: "Sertanejo", slotId: "cult-sertanejo", ph: "Foto — palco sertanejo" }
+      ],
+      portfolio: [
+        { title: "Cervejas", slotId: "port-cervejas", ph: "Fotos — linha de cervejas", bg: "#D97E1F", ink: "#2A1B10",
+          slotInk: "rgba(42,27,16,.7)", slotInkStrong: "rgba(42,27,16,.95)", slotRing: "rgba(42,27,16,.35)" },
+        { title: "Drinks prontos e spritzer", slotId: "port-drinks", ph: "Fotos — drinks prontos", bg: "#2A1B10", ink: "#F6EEDF",
+          slotInk: "rgba(246,238,223,.85)", slotInkStrong: "#F6EEDF", slotRing: "rgba(246,238,223,.4)" },
+        { title: "Refrigerantes", slotId: "port-refri", ph: "Fotos — refrigerantes", bg: "#F2B84B", ink: "#2A1B10",
+          slotInk: "rgba(42,27,16,.7)", slotInkStrong: "rgba(42,27,16,.95)", slotRing: "rgba(42,27,16,.35)" },
+        { title: "Água, chás e isotônicos", slotId: "port-aguas", ph: "Fotos — águas e chás", bg: "#B4551F", ink: "#FFF9ED",
+          slotInk: "rgba(255,249,237,.85)", slotInkStrong: "#FFF9ED", slotRing: "rgba(255,249,237,.4)" }
+      ],
+      milestones: [
+        { year: "1999", title: "A primeira fornada", text: "Nasce a cervejaria, com uma receita de puro malte e um balcão de bairro." },
+        { year: "2012", title: "Do bairro para o Brasil", text: "Distribuição nacional e a primeira medalha internacional de estilo." },
+        { year: "2026", title: "O rebrand", text: "Nova identidade: âmbar, malte e movimento — o calor do encontro em cada tela." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

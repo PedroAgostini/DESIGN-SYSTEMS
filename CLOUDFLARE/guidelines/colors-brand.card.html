@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x170" subtitle="Signal (âmbar) e Pulse (ciano) — marca e dados" name="Cores de marca" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; font-family: var(--font-mono); background: var(--paper-50); }
+  .row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sw { flex: 1; height: 52px; border-radius: 8px; display: flex; align-items: flex-end; padding: 6px 8px; box-sizing: border-box; font-size: 10px; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw" style="background:var(--signal-300);color:#3d2c10">signal-300</div>
+    <div class="sw" style="background:var(--signal-400);color:#3d2c10">400</div>
+    <div class="sw" style="background:var(--signal-500);color:#241a08">500 · primária</div>
+    <div class="sw" style="background:var(--signal-600);color:#fff">600 · texto</div>
+    <div class="sw" style="background:var(--signal-700);color:#fff">700</div>
+  </div>
+  <div class="row" style="margin-bottom:0">
+    <div class="sw" style="background:var(--pulse-300);color:#10333d">pulse-300</div>
+    <div class="sw" style="background:var(--pulse-400);color:#10333d">400</div>
+    <div class="sw" style="background:var(--pulse-500);color:#0a2830">500 · secundária</div>
+    <div class="sw" style="background:var(--pulse-600);color:#fff">600</div>
+    <div class="sw" style="background:var(--grad-ember);color:#241a08">--grad-ember</div>
+  </div>
+</body>
+</html>

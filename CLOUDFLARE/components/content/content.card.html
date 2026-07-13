@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Content" subtitle="Tabs, CodeBlock (terminal) e Accordion" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-loader.js"></script>
+<style>body { margin: 0; padding: 18px 20px; background: var(--paper-50); font-family: var(--font-body); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+const { Tabs, CodeBlock, Accordion } = NS;
+function Demo() {
+  return (
+    <div>
+      <Tabs tabs={[
+        { label: 'Terminal', content: <CodeBlock title="terminal" cursor lines={['❯ meridian deploy', '# empacotando worker…', '# propagando para 340 cidades', '✓ ativo na borda em 1.2s']} /> },
+        { label: 'JavaScript', content: <CodeBlock title="worker.js" lang="js" lines={["export default {", "  async fetch(req, env) {", "    return new Response('olá, borda');", "  }", "}"]} /> },
+      ]} />
+      <div style={{ marginTop: 18 }}>
+        <Accordion defaultOpen={0} items={[
+          { title: 'Como a mitigação funciona?', content: 'Ataques são absorvidos na borda, antes de chegarem à sua origem. Nenhuma configuração necessária.' },
+          { title: 'Preciso mudar meu código?', content: 'Não. Aponte o DNS para a malha Meridian e a proteção é imediata.' },
+        ]} />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+});
+</script>
+</body>
+</html>

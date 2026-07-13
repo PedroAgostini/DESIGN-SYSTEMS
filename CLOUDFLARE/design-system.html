@@ -1,0 +1,720 @@
+<!-- @dsCard group="Docs" viewport="1440x900" subtitle="Apresentação navegável do design system — v2 imersiva" name="Design System — apresentação" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Design System</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="ds-loader.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--void-950); color: var(--fog-100); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  ::selection { background: color-mix(in oklab, var(--signal-500) 40%, transparent); }
+  a { color: var(--signal-400); } a:hover { color: var(--signal-300); }
+
+  /* ---------------- sidebar ---------------- */
+  .side { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; background: color-mix(in oklab, var(--void-950) 88%, transparent); backdrop-filter: blur(12px); border-right: 1px solid rgba(185,193,206,0.08); padding: 26px 14px; overflow-y: auto; z-index: 100; }
+  .side .logo { display: flex; align-items: center; gap: 9px; padding: 2px 10px 20px; margin-bottom: 14px; border-bottom: 1px solid rgba(185,193,206,0.10); }
+  .side .logo img { height: 22px; }
+  .side .logo b { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--fog-100); }
+  .side .ver { font-family: var(--font-mono); font-size: 10px; color: var(--fog-700); margin-left: auto; border: 1px solid rgba(185,193,206,0.16); border-radius: 999px; padding: 2px 7px; }
+  .side nav a { position: relative; display: flex; gap: 11px; align-items: baseline; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--fog-500); text-decoration: none; transition: all var(--dur-base) var(--ease-out); }
+  .side nav a i { font-family: var(--font-mono); font-style: normal; font-size: 10px; color: var(--fog-700); width: 17px; flex: none; transition: color var(--dur-base) var(--ease-out); }
+  .side nav a:hover { color: var(--fog-100); background: rgba(185,193,206,0.05); }
+  .side nav a.on { color: var(--fog-100); background: rgba(185,193,206,0.07); }
+  .side nav a.on i { color: var(--signal-400); }
+  .side nav a.on::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 2px; border-radius: 2px; background: var(--signal-500); }
+  .side .foot { margin-top: 18px; padding: 14px 10px 0; border-top: 1px solid rgba(185,193,206,0.10); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.8; color: var(--fog-700); }
+  .side .foot a { color: var(--fog-500); text-decoration: none; }
+  .side .foot a:hover { color: var(--fog-300); }
+
+  main { margin-left: 240px; }
+  @media (max-width: 960px) { .side { display: none; } main { margin-left: 0; } }
+
+  /* ---------------- section chrome ---------------- */
+  section { position: relative; padding: 110px 64px; max-width: 1240px; }
+  @media (max-width: 700px) { section { padding: 64px 22px; } }
+  section.alt { background: var(--void-900); }
+  .ghost { position: absolute; top: 64px; right: 48px; font-family: var(--font-display); font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(185,193,206,0.10); pointer-events: none; user-select: none; }
+  @media (max-width: 700px) { .ghost { display: none; } }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal-400); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--signal-500); }
+  h2 { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px; max-width: 640px; }
+  h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 14px; color: var(--fog-100); }
+  p.lead { font-size: 17px; color: var(--fog-300); max-width: 640px; margin: 0; }
+  p, li { color: var(--fog-300); font-size: 14.5px; }
+  .note { font-family: var(--font-mono); font-size: 11px; color: var(--fog-500); margin: 10px 0 0; letter-spacing: 0.02em; }
+  code { font-family: var(--font-mono); font-size: 12.5px; background: var(--void-800); border: 1px solid rgba(185,193,206,0.12); border-radius: 4px; padding: 1px 6px; color: var(--fog-100); }
+
+  /* ---------------- hero ---------------- */
+  .hero { max-width: none; min-height: 100svh; padding: 0; display: flex; flex-direction: column; background: var(--grad-horizon); overflow: hidden; }
+  .hero .body { flex: 1; display: grid; grid-template-columns: minmax(380px, 560px) 1fr; gap: 24px; align-items: center; padding: 80px 64px 24px; max-width: 1280px; width: 100%; }
+  @media (max-width: 900px) { .hero .body { grid-template-columns: 1fr; padding: 72px 22px 12px; } }
+  .hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 22px; }
+  .hero .grad { background: var(--grad-ember); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--fog-300); font-size: 17px; max-width: 480px; margin: 0 0 26px; }
+  .hero .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero .chip { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; padding: 5px 12px; border: 1px solid rgba(185,193,206,0.18); border-radius: 999px; color: var(--fog-300); white-space: nowrap; }
+  .hero .globe-wrap { position: relative; min-height: 380px; }
+  .dots-bg { background-image: radial-gradient(rgba(139,149,167,0.13) 1px, transparent 1px); background-size: 24px 24px; }
+
+  /* ---------------- swatches ---------------- */
+  .sw-row { display: flex; gap: 10px; margin: 12px 0 2px; flex-wrap: wrap; }
+  .sw { flex: 1; min-width: 96px; height: 76px; border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.03em; line-height: 1.5; transition: transform var(--dur-base) var(--ease-out); }
+  .sw:hover { transform: translateY(-2px); }
+  .sw i { font-style: normal; opacity: 0.7; }
+
+  /* ---------------- panels & grids ---------------- */
+  .panel { background: var(--void-850); border: 1px solid rgba(185,193,206,0.10); border-radius: 14px; padding: 26px; }
+  .paper { background: var(--paper-50); border-radius: 14px; padding: 28px; color: var(--ink-900); }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .cols2, .cols3 { grid-template-columns: 1fr; } }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 8px; }
+  th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fog-500); font-weight: 500; padding: 8px 14px 8px 0; border-bottom: 1px solid rgba(185,193,206,0.20); }
+  td { padding: 10px 14px 10px 0; border-bottom: 1px solid rgba(185,193,206,0.08); color: var(--fog-300); vertical-align: top; }
+
+  /* do / don't */
+  .dd { border-radius: 12px; overflow: hidden; border: 1px solid rgba(185,193,206,0.10); }
+  .dd .head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 16px; display: flex; gap: 8px; align-items: center; }
+  .dd.yes .head { color: var(--ok-500); background: color-mix(in oklab, var(--ok-500) 10%, var(--void-850)); }
+  .dd.no .head { color: var(--error-500); background: color-mix(in oklab, var(--error-500) 10%, var(--void-850)); }
+  .dd .bd { padding: 16px; background: var(--void-850); font-size: 13.5px; color: var(--fog-300); }
+
+  /* type specimens */
+  .spec { border-top: 1px solid rgba(185,193,206,0.10); padding: 20px 0; display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: baseline; }
+  .spec .m { font-family: var(--font-mono); font-size: 10.5px; color: var(--fog-500); line-height: 1.7; }
+  @media (max-width: 700px) { .spec { grid-template-columns: 1fr; gap: 6px; } }
+  .family { background: var(--void-850); border: 1px solid rgba(185,193,206,0.10); border-radius: 14px; padding: 24px; }
+  .family .aa { font-size: 58px; line-height: 1; margin-bottom: 14px; color: var(--fog-100); }
+  .family .cs { font-size: 12.5px; color: var(--fog-500); word-break: break-all; line-height: 1.7; }
+  .family .role { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal-400); margin-bottom: 16px; }
+
+  /* grid diagram */
+  .gridviz { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 14px; }
+  .gridviz i { height: 44px; border-radius: 5px; background: rgba(185,193,206,0.06); border: 1px dashed rgba(185,193,206,0.14); }
+  .gridviz .span8 { grid-column: span 8; background: color-mix(in oklab, var(--signal-500) 14%, transparent); border: 1px solid color-mix(in oklab, var(--signal-500) 40%, transparent); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--signal-400); }
+  .gridviz .span4 { grid-column: span 4; background: color-mix(in oklab, var(--pulse-500) 12%, transparent); border: 1px solid color-mix(in oklab, var(--pulse-500) 36%, transparent); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--pulse-400); }
+  .bars .r { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--fog-500); }
+  .bars .r b { width: 110px; font-weight: 400; }
+  .bars .bar { height: 10px; background: var(--signal-500); border-radius: 2px; opacity: .85; }
+
+  /* state matrix */
+  .matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+  .st { background: var(--void-850); border: 1px solid rgba(185,193,206,0.10); border-radius: 12px; padding: 18px 14px 14px; text-align: center; }
+  .st .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fog-500); margin-top: 12px; }
+  .fakebtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 8px; font-weight: 600; font-size: 14px; background: var(--signal-500); color: var(--void-950); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+
+  /* motion lanes */
+  .lane { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--fog-500); }
+  .lane b { width: 200px; flex: none; font-weight: 400; }
+  .track { flex: 1; height: 22px; border-radius: 5px; background: var(--void-950); position: relative; overflow: hidden; }
+  .dotm { position: absolute; top: 5px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--signal-500); }
+  .t1 .dotm { animation: go 1.6s cubic-bezier(0.16,1,0.3,1) infinite; }
+  .t2 .dotm { animation: go 1.6s cubic-bezier(0.65,0,0.35,1) infinite; background: var(--pulse-400); }
+  .t3 .dotm { animation: go 1.6s linear infinite; background: var(--fog-500); }
+  @keyframes go { 0% { left: 4px; } 55%, 100% { left: calc(100% - 16px); } }
+
+  /* graphics cells */
+  .gcell { background: var(--void-850); border: 1px solid rgba(185,193,206,0.10); border-radius: 14px; height: 158px; position: relative; overflow: hidden; }
+  .gcap { position: absolute; left: 13px; right: 13px; bottom: 11px; font-family: var(--font-mono); font-size: 10.5px; color: var(--fog-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gnode { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--signal-500); box-shadow: var(--shadow-glow); }
+  .gring { position: absolute; border: 1px solid var(--pulse-400); border-radius: 50%; left: 50%; top: 44%; transform: translate(-50%,-50%); }
+  .gsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pk { animation: pk 2.2s linear infinite; }
+  @keyframes pk { to { stroke-dashoffset: -60; } }
+  .gterm { position: absolute; inset: 12px 12px 32px; background: var(--void-950); border-radius: 7px; padding: 10px 12px; font-family: var(--font-mono); font-size: 10.5px; color: var(--fog-300); line-height: 1.7; }
+  .gterm i { color: var(--signal-400); font-style: normal; }
+
+  /* voice cards */
+  .vox { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 900px) { .vox { grid-template-columns: 1fr; } }
+  .vx { background: var(--void-850); border: 1px solid rgba(185,193,206,0.10); border-radius: 12px; padding: 16px 18px; }
+  .vx .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal-400); margin-bottom: 6px; }
+  .vx .t { font-size: 14.5px; color: var(--fog-100); line-height: 1.5; }
+
+  /* flood final */
+  /* flood final — anatomia: container arredondado sobre void · tiles tracejados · glow na base · badge-pílula · ticker */
+  .floodwrap { max-width: none; background: var(--void-950); padding: 48px 40px 64px; }
+  @media (max-width: 700px) { .floodwrap { padding: 24px 16px 40px; } }
+  .flood { position: relative; border-radius: var(--radius-xl); background: var(--surface-flood); color: var(--text-on-flood); text-align: center; overflow: hidden; padding: 110px 40px 0; background-image: radial-gradient(color-mix(in oklab, var(--void-950) 14%, transparent) 1px, transparent 1px); background-size: 16px 16px; }
+  .flood .inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .fbadge { display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-on-flood); border: 1px solid color-mix(in oklab, var(--void-950) 35%, transparent); border-radius: 999px; padding: 6px 16px; margin-bottom: 26px; }
+  .fbadge a { color: var(--text-on-flood); font-weight: 600; }
+  .flood h2 { max-width: none; font-size: clamp(34px, 4.5vw, 58px); font-weight: 700; letter-spacing: -0.025em; margin: 0 auto 14px; }
+  .flood p { color: color-mix(in oklab, var(--void-950) 78%, transparent); font-size: 17px; max-width: 560px; margin: 0 auto 30px; }
+  .flood .btn { display: inline-block; font-weight: 600; font-size: 15px; background: var(--paper-0); color: var(--ink-900); border-radius: 999px; padding: 14px 30px; text-decoration: none; box-shadow: 0 2px 10px rgba(7,9,13,0.18); transition: transform var(--dur-base) var(--ease-out); }
+  .flood .btn:hover { transform: translateY(-2px); color: var(--ink-900); }
+  .fglow { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); width: min(680px, 80%); height: 220px; background: radial-gradient(ellipse at 50% 100%, rgba(255,241,204,0.95) 0%, rgba(255,214,140,0.5) 40%, transparent 72%); pointer-events: none; }
+  .ftile { position: absolute; width: 62px; height: 62px; border: 1.5px dashed color-mix(in oklab, var(--paper-0) 55%, transparent); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: color-mix(in oklab, var(--paper-0) 80%, transparent); background: color-mix(in oklab, var(--paper-0) 7%, transparent); animation: ftile-float 7s ease-in-out infinite alternate; }
+  .ftile svg, .ftile i { width: 26px; height: 26px; }
+  @keyframes ftile-float { from { translate: 0 -5px; } to { translate: 0 5px; } }
+  @media (max-width: 900px) { .ftile { display: none; } }
+  .flood .tickerband { position: relative; z-index: 2; margin: 84px -40px 0; border-top: 1px dashed color-mix(in oklab, var(--void-950) 28%, transparent); }
+
+  footer { padding: 44px 64px; border-top: 1px solid rgba(185,193,206,0.08); display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; color: var(--fog-700); }
+  footer a { color: var(--fog-500); text-decoration: none; }
+  footer a:hover { color: var(--fog-300); }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="logo"><img src="assets/meridian-mark.svg" alt=""><b>meridian</b><span class="ver">DS 2.0</span></div>
+  <nav aria-label="Seções">
+    <a href="#direcao"><i>01</i>Direção criativa</a>
+    <a href="#cores"><i>02</i>Cores</a>
+    <a href="#tipografia"><i>03</i>Tipografia</a>
+    <a href="#grid"><i>04</i>Grid & espaçamento</a>
+    <a href="#componentes"><i>05</i>Componentes</a>
+    <a href="#graficos"><i>06</i>Gráficos & dataviz</a>
+    <a href="#motion"><i>07</i>Motion</a>
+    <a href="#marketing"><i>08</i>Padrões de campanha</a>
+    <a href="#voz"><i>09</i>Tom de voz</a>
+    <a href="#a11y"><i>10</i>Acessibilidade</a>
+    <a href="#tokens"><i>11</i>Tokens</a>
+  </nav>
+  <div class="foot">
+    <a href="DESIGN-SYSTEM.md">DESIGN-SYSTEM.md</a><br>
+    <a href="ui_kits/website/index.html">homepage demo →</a><br><br>
+    marca fictícia<br>para fins de estudo
+  </div>
+</aside>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero dots-bg" aria-label="Capa">
+  <div class="body">
+    <div>
+      <p class="eyebrow">meridian design system · v2.0</p>
+      <h1>A infraestrutura invisível, <span class="grad">tornada visível</span>.</h1>
+      <p>Tokens, componentes, motion e voz para a marca que move a Internet — conectividade global, segurança e computação na borda, apresentadas com contenção e precisão.</p>
+      <div class="chips"><span class="chip">21 componentes</span><span class="chip">2 temas</span><span class="chip">WCAG 2.2 AA</span><span class="chip">oklch</span></div>
+    </div>
+    <div class="globe-wrap" id="hero-globe"></div>
+  </div>
+  <div id="t-hero"></div>
+</section>
+
+<!-- ═══════════ 01 DIREÇÃO ═══════════ -->
+<section id="direcao">
+  <span class="ghost" aria-hidden="true">01</span>
+  <p class="eyebrow">direção criativa</p>
+  <h2>Precisa, calma, global.</h2>
+  <p class="lead">A Internet funciona porque uma malha planetária de rotas, nós e proteções opera em silêncio. O design torna essa malha o protagonista — a sofisticação está na contenção, nunca na tecnologia gritada.</p>
+  <div class="cols3" style="margin-top:36px">
+    <div class="panel"><i data-lucide="zap" style="width:22px;height:22px;color:var(--signal-400)"></i><h3 style="margin:14px 0 8px">Velocidade sem pressa</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">Movimento curto e decisivo. Feedback em 120ms. Nada acima de 800ms.</p></div>
+    <div class="panel"><i data-lucide="shield" style="width:22px;height:22px;color:var(--signal-400)"></i><h3 style="margin:14px 0 8px">Segurança sem medo</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">Ameaças são dados, não drama: pontos Ember absorvidos por anéis de proteção.</p></div>
+    <div class="panel"><i data-lucide="globe" style="width:22px;height:22px;color:var(--signal-400)"></i><h3 style="margin:14px 0 8px">Escala sem frieza</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">Void para a máquina, Paper para o humano. O âmbar conecta os dois mundos.</p></div>
+  </div>
+  <p class="note">audiências: líderes de tecnologia (clareza executiva) · desenvolvedores (mono, terminais, apis) · segurança (dados, mapas, evidência)</p>
+</section>
+
+<!-- ═══════════ 02 CORES ═══════════ -->
+<section id="cores" class="alt">
+  <span class="ghost" aria-hidden="true">02</span>
+  <p class="eyebrow">cores</p>
+  <h2>Signal é energia, não tinta de parede.</h2>
+  <p class="lead">O âmbar ocupa no máximo 10% de qualquer tela. A exceção — Signal Flood — é um gesto único de campanha, documentado abaixo.</p>
+
+  <h3>Signal — primária</h3>
+  <div class="sw-row">
+    <div class="sw" style="background:var(--signal-300);color:#3d2c10">300<i>fundos suaves</i></div>
+    <div class="sw" style="background:var(--signal-400);color:#3d2c10">400<i>acento no escuro</i></div>
+    <div class="sw" style="background:var(--signal-500);color:#241a08">500<i>primária · CTAs</i></div>
+    <div class="sw" style="background:var(--signal-600);color:#fff">600<i>texto no claro</i></div>
+    <div class="sw" style="background:var(--signal-700);color:#fff">700<i>links no claro</i></div>
+  </div>
+
+  <div class="cols2" style="margin-top:24px">
+    <div>
+      <h3 style="margin-top:12px">Pulse — secundária</h3>
+      <div class="sw-row">
+        <div class="sw" style="background:var(--pulse-300);color:#10333d">300</div>
+        <div class="sw" style="background:var(--pulse-400);color:#10333d">400</div>
+        <div class="sw" style="background:var(--pulse-500);color:#0a2830">500</div>
+        <div class="sw" style="background:var(--pulse-600);color:#fff">600</div>
+      </div>
+      <p class="note">dataviz · informação · tráfego legítimo · anel de foco</p>
+    </div>
+    <div>
+      <h3 style="margin-top:12px">Funcionais</h3>
+      <div class="sw-row">
+        <div class="sw" style="background:var(--ok-500);color:#0c2a18">ok</div>
+        <div class="sw" style="background:var(--warn-500);color:#3a2a08">warn</div>
+        <div class="sw" style="background:var(--error-500);color:#fff">error</div>
+        <div class="sw" style="background:var(--ember-500);color:#fff">ember</div>
+      </div>
+      <p class="note">mesma luminosidade percebida (oklch) · ember = ameaça em mapas</p>
+    </div>
+  </div>
+
+  <h3>Neutros — Void & Paper</h3>
+  <div class="sw-row">
+    <div class="sw" style="background:var(--void-950);color:var(--fog-500);border:1px solid rgba(185,193,206,0.14)">void-950</div>
+    <div class="sw" style="background:var(--void-900);color:var(--fog-500);border:1px solid rgba(185,193,206,0.14)">900</div>
+    <div class="sw" style="background:var(--void-850);color:var(--fog-500);border:1px solid rgba(185,193,206,0.14)">850</div>
+    <div class="sw" style="background:var(--void-800);color:var(--fog-300)">800</div>
+    <div class="sw" style="background:var(--paper-0);color:var(--ink-600)">paper-0</div>
+    <div class="sw" style="background:var(--paper-50);color:var(--ink-600)">50</div>
+    <div class="sw" style="background:var(--paper-100);color:var(--ink-600)">100</div>
+    <div class="sw" style="background:var(--paper-200);color:var(--ink-600)">200</div>
+  </div>
+  <p class="note">void = infraestrutura (heros, terminais, dashboards) · paper = editorial · troca por seção via data-theme="dark"</p>
+
+  <h3>Em uso — os dois mundos</h3>
+  <div class="cols2">
+    <div class="panel" data-theme="dark" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap" id="use-dark"></div>
+    <div class="paper" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap" id="use-light"></div>
+  </div>
+
+  <h3>Signal Flood — a exceção controlada</h3>
+  <div class="cols2" style="grid-template-columns:1.5fr 1fr;align-items:stretch">
+    <div style="background:var(--surface-flood);border-radius:14px;padding:30px;color:var(--text-on-flood);display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <span style="font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.05">Construa sem fronteiras</span>
+      <span style="align-self:flex-start;font-weight:600;font-size:14px;background:var(--paper-0);color:var(--ink-900);border-radius:9px;padding:11px 22px">Começar grátis</span>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11.5px;line-height:2;color:var(--fog-500);margin:0;align-self:center"><code>--surface-flood</code> + <code>--text-on-flood</code><br>máx. 1 momento por página<br>texto sempre Void · botão Paper em pílula<br>nunca em UI de produto ou docs<br>anatomia completa no CTA final desta página ↓</p>
+  </div>
+
+  <div class="cols2" style="margin-top:24px">
+    <div class="dd yes"><div class="head">✓ fazer</div><div class="bd">Âmbar como acento: um CTA primário, nós no mapa, dado em movimento, eyebrow. O olho encontra o que importa.</div></div>
+    <div class="dd no"><div class="head">✗ evitar</div><div class="bd">Âmbar em títulos + fundos + bordas + ícones ao mesmo tempo. Quando tudo destaca, nada destaca.</div></div>
+  </div>
+  <p class="note">contraste: corpo ≥ 4.5:1 · texto grande ≥ 3:1 · texto sobre signal = void-950 · apenas 2 gradientes oficiais (ember, horizon)</p>
+</section>
+
+<!-- ═══════════ 03 TIPOGRAFIA ═══════════ -->
+<section id="tipografia">
+  <span class="ghost" aria-hidden="true">03</span>
+  <p class="eyebrow">tipografia</p>
+  <h2>Editorial encontra terminal.</h2>
+  <p class="lead">Três famílias com papéis nítidos. O eyebrow mono uppercase com tracking largo é a assinatura tipográfica da marca — abre toda seção.</p>
+
+  <div class="cols3" style="margin-top:32px">
+    <div class="family">
+      <div class="role">display</div>
+      <div class="aa" style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em">Ag</div>
+      <b style="font-size:14px;color:var(--fog-100)">Space Grotesk</b>
+      <div class="cs" style="font-family:var(--font-display)">ABCDEFGHIJKLM abcdefghijklm 0123456789</div>
+      <p class="note">títulos · números de impacto · 500–700</p>
+    </div>
+    <div class="family">
+      <div class="role">corpo</div>
+      <div class="aa" style="font-family:var(--font-body)">Ag</div>
+      <b style="font-size:14px;color:var(--fog-100)">IBM Plex Sans</b>
+      <div class="cs" style="font-family:var(--font-body)">ABCDEFGHIJKLM abcdefghijklm 0123456789</div>
+      <p class="note">parágrafos · UI · formulários · 400–600</p>
+    </div>
+    <div class="family">
+      <div class="role">mono</div>
+      <div class="aa" style="font-family:var(--font-mono)">Ag</div>
+      <b style="font-size:14px;color:var(--fog-100)">IBM Plex Mono</b>
+      <div class="cs" style="font-family:var(--font-mono)">ABCDEFGHIJKLM abcdefghijklm 0123456789</div>
+      <p class="note">código · métricas · labels · eyebrows · 400–500</p>
+    </div>
+  </div>
+
+  <h3>Escala responsiva</h3>
+  <div class="spec"><div class="m">--text-hero · 44–84px<br>display 700 · lh 1.02</div><div style="font-family:var(--font-display);font-weight:700;font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-0.02em">Construa na borda.</div></div>
+  <div class="spec"><div class="m">--text-h2 · 28–40px<br>display 600 · lh 1.12</div><div style="font-family:var(--font-display);font-weight:600;font-size:30px;letter-spacing:-0.02em">Do commit à borda em 1.2 segundos.</div></div>
+  <div class="spec"><div class="m">--text-lead · 18–21px<br>corpo 400 · lh 1.55</div><div style="font-size:19px;color:var(--fog-300);line-height:1.55;max-width:560px">Uma malha global de 340 cidades protege, processa e entrega suas aplicações.</div></div>
+  <div class="spec"><div class="m">--text-eyebrow · 13px<br>mono 500 · ls 0.12em</div><div style="font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--signal-400)">meridian shield</div></div>
+  <div class="spec" style="border-bottom:1px solid rgba(185,193,206,0.10)"><div class="m">--text-metric · 40–64px<br>display 600 · tabular-nums</div><div style="font-family:var(--font-display);font-weight:600;font-size:54px;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">247 <span style="font-family:var(--font-mono);font-size:22px;color:var(--signal-400)">bi/dia</span></div></div>
+
+  <h3>Tipografia gigante — campanhas</h3>
+  <div class="panel dots-bg" style="padding:34px 16px;text-align:center;overflow:hidden;background:var(--void-950)">
+    <div aria-hidden="true" style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em;line-height:0.92">
+      <span style="display:block;font-size:clamp(44px,7vw,86px);color:transparent;-webkit-text-stroke:1px color-mix(in oklab, var(--signal-700) 45%, transparent);opacity:.5">Startups</span>
+      <span style="display:block;font-size:clamp(44px,7vw,86px);color:var(--signal-500)">Startups</span>
+      <span style="display:block;font-size:clamp(44px,7vw,86px);color:transparent;-webkit-text-stroke:1px color-mix(in oklab, var(--signal-700) 45%, transparent);opacity:.3">Startups</span>
+    </div>
+  </div>
+  <p class="note">palavra-âncora com ecos em stroke signal-700 · só em campanhas sobre void · nunca bold em parágrafos longos · texto corrido máx. 720px</p>
+</section>
+
+<!-- ═══════════ 04 GRID ═══════════ -->
+<section id="grid" class="alt">
+  <span class="ghost" aria-hidden="true">04</span>
+  <p class="eyebrow">grid & espaçamento</p>
+  <h2>Respiro é hierarquia.</h2>
+  <p class="lead">Escala 4px, 12 colunas no desktop, seções de 96–160px alternando densidade e impacto.</p>
+
+  <div class="gridviz" aria-hidden="true">
+    <div class="span8">span 8 — conteúdo</div><div class="span4">span 4 — apoio</div>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="note">desktop ≥1200: 12 col · gutter 24 · margem 64 — tablet ≥900: 8 col · gutter 20 · margem 32 — mobile: 4 col · gutter 16 · margem 20</p>
+
+  <div class="cols2" style="margin-top:32px">
+    <div>
+      <h3 style="margin-top:0">Escala de espaçamento</h3>
+      <div class="bars">
+        <div class="r"><b>--space-2 · 8</b><div class="bar" style="width:8px"></div></div>
+        <div class="r"><b>--space-4 · 16</b><div class="bar" style="width:16px"></div></div>
+        <div class="r"><b>--space-6 · 24</b><div class="bar" style="width:24px"></div></div>
+        <div class="r"><b>--space-8 · 32</b><div class="bar" style="width:32px"></div></div>
+        <div class="r"><b>--space-12 · 48</b><div class="bar" style="width:48px"></div></div>
+        <div class="r"><b>--space-16 · 64</b><div class="bar" style="width:64px"></div></div>
+        <div class="r"><b>--space-24 · 96</b><div class="bar" style="width:96px"></div></div>
+        <div class="r"><b>--space-40 · 160</b><div class="bar" style="width:160px"></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Containers & breakpoints</h3>
+      <table>
+        <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+        <tr><td><code>--container-max</code></td><td>1200px</td><td>conteúdo padrão</td></tr>
+        <tr><td><code>--container-wide</code></td><td>1440px</td><td>heros, mapas</td></tr>
+        <tr><td><code>--container-prose</code></td><td>720px</td><td>texto corrido</td></tr>
+        <tr><td><code>--bp-*</code></td><td>640 / 900 / 1200 / 1440</td><td>breakpoints</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">modelos: institucional (hero escuro → editorial claro → CTA escuro) · produto (hero + demo + specs mono) · preços (paper + tabela) · docs (nav / 720px / TOC)</p>
+</section>
+
+<!-- ═══════════ 05 COMPONENTES ═══════════ -->
+<section id="componentes">
+  <span class="ghost" aria-hidden="true">05</span>
+  <p class="eyebrow">componentes</p>
+  <h2>21 primitivos, 5 estados cada.</h2>
+  <p class="lead">Renderizados ao vivo dos fontes em <code>components/</code>. Hover sobe um degrau, foco é um anel ciano visível, active pressiona, disabled apaga, loading informa progresso.</p>
+
+  <h3>Anatomia de estados — Button primary</h3>
+  <div class="matrix" aria-hidden="true">
+    <div class="st"><span class="fakebtn">Começar grátis</span><div class="lbl">default</div></div>
+    <div class="st"><span class="fakebtn" style="background:var(--signal-400);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 20px color-mix(in oklab, var(--signal-500) 35%, transparent)">Começar grátis</span><div class="lbl">hover</div></div>
+    <div class="st"><span class="fakebtn" style="box-shadow:0 0 0 2px var(--void-850), 0 0 0 4px var(--pulse-400)">Começar grátis</span><div class="lbl">focus</div></div>
+    <div class="st"><span class="fakebtn" style="transform:translateY(1px)">Começar grátis</span><div class="lbl">active</div></div>
+    <div class="st"><span class="fakebtn" style="opacity:.45">Começar grátis</span><div class="lbl">disabled</div></div>
+    <div class="st"><span class="fakebtn"><span style="width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:ds-spin .7s linear infinite"></span>Propagando…</span><div class="lbl">loading</div></div>
+  </div>
+
+  <h3>Ações & links</h3>
+  <div class="paper" id="c-actions"></div>
+  <h3>Formulários</h3>
+  <div class="paper" id="c-forms"></div>
+  <h3>Display & dados</h3>
+  <div class="paper" id="c-display"></div>
+  <h3>Feedback</h3>
+  <div class="paper" id="c-feedback"></div>
+  <h3>Conteúdo técnico</h3>
+  <div class="paper" id="c-content"></div>
+
+  <h3>Regras de UX</h3>
+  <div class="cols2">
+    <div class="dd yes"><div class="head">✓ fazer</div><div class="bd">Um CTA primário por seção · label acima do campo, sempre visível · erro específico que preserva o que o usuário digitou · foco visível em 100% dos controles · alvos ≥ 44px no mobile.</div></div>
+    <div class="dd no"><div class="head">✗ evitar</div><div class="bd">Dois botões primários lado a lado · placeholder como label · "Erro inesperado" sem saída · remover outline sem substituto · desabilitar submit sem explicar o porquê.</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 GRÁFICOS ═══════════ -->
+<section id="graficos" class="alt">
+  <span class="ghost" aria-hidden="true">06</span>
+  <p class="eyebrow">gráficos & dataviz</p>
+  <h2>O nicho desenhado, não ilustrado.</h2>
+  <p class="lead">Nós, rotas, pacotes, anéis e terminais — a biblioteca visual nasce da própria infraestrutura. Proibido: stock 3D, cadeados clipart, gradiente azul-roxo, emoji.</p>
+  <div class="cols2" style="margin-top:28px">
+    <div class="gcell">
+      <span class="gnode" style="left:18%;top:30%"></span>
+      <span class="gnode" style="left:52%;top:58%"></span>
+      <span class="gnode" style="left:78%;top:26%;background:var(--pulse-400);box-shadow:var(--shadow-glow-pulse)"></span>
+      <span class="gcap">nós de presença</span>
+    </div>
+    <div class="gcell">
+      <svg class="gsvg" viewBox="0 0 320 158" fill="none" aria-hidden="true">
+        <path class="pk" d="M20 118 Q 160 30 300 96" stroke="var(--pulse-400)" stroke-width="1" stroke-dasharray="4 6"/>
+        <path class="pk" d="M20 134 Q 160 74 300 122" stroke="var(--signal-500)" stroke-width="1" stroke-dasharray="4 6" style="animation-delay:-.8s"/>
+        <circle cx="20" cy="118" r="3" fill="var(--pulse-400)"/><circle cx="300" cy="96" r="3" fill="var(--pulse-400)"/>
+      </svg>
+      <span class="gcap">linhas de tráfego</span>
+    </div>
+    <div class="gcell">
+      <span class="gring" style="width:40px;height:40px;opacity:.9"></span>
+      <span class="gring" style="width:74px;height:74px;opacity:.5"></span>
+      <span class="gring" style="width:108px;height:108px;opacity:.25"></span>
+      <span class="gnode" style="left:50%;top:44%;transform:translate(-50%,-50%)"></span>
+      <span class="gcap">camadas de proteção</span>
+    </div>
+    <div class="gcell">
+      <div class="gterm"><i>❯</i> meridian deploy<br><span style="color:var(--fog-500)"># propagando para 340 cidades</span><br><span style="color:var(--ok-500)">✓</span> ativo na borda em 1.2s</div>
+      <span class="gcap">terminal</span>
+    </div>
+  </div>
+  <p class="note">signal = PoP · pulse = dado legítimo · ember = ameaça · rotas com dash animado 1px · anéis concêntricos com opacidade decrescente · prompt do terminal em signal, dots neutros</p>
+  <h3>Mapa plano — seções e dashboards</h3>
+  <div class="panel" id="g-map" style="padding:18px;background:var(--void-900)"></div>
+  <p class="note">o globo 3D (Globe) é o hero da malha global; o mapa plano (NetworkMap) serve seções internas · ambos canvas, com prefers-reduced-motion</p>
+</section>
+
+<!-- ═══════════ 07 MOTION ═══════════ -->
+<section id="motion">
+  <span class="ghost" aria-hidden="true">07</span>
+  <p class="eyebrow">motion</p>
+  <h2>Movimento = latência visível.</h2>
+  <p class="lead">Tudo parece rápido e estável. Só transform e opacity; loops pausam fora do viewport; reduced-motion respeitado em tudo.</p>
+  <div class="panel" style="margin-top:28px">
+    <div class="lane t1"><b>--ease-out · entradas</b><div class="track"><div class="dotm"></div></div></div>
+    <div class="lane t2"><b>--ease-inout · layout</b><div class="track"><div class="dotm"></div></div></div>
+    <div class="lane t3" style="margin-bottom:0"><b>linear · loops de dados</b><div class="track"><div class="dotm"></div></div></div>
+  </div>
+  <div class="cols2" style="margin-top:18px">
+    <table>
+      <tr><th>Token</th><th>Duração</th><th>Uso</th></tr>
+      <tr><td><code>--dur-fast</code></td><td>120ms</td><td>feedback de clique</td></tr>
+      <tr><td><code>--dur-base</code></td><td>200ms</td><td>hover, estado</td></tr>
+      <tr><td><code>--dur-slow</code></td><td>320ms</td><td>entradas, modais</td></tr>
+      <tr><td><code>--dur-story</code></td><td>600ms</td><td>scroll, count-up</td></tr>
+    </table>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9;color:var(--fog-300)">
+      <li>Hero: título por linhas (stagger 60ms); rede conecta uma vez</li>
+      <li>Números: count-up 600ms no viewport, uma vez</li>
+      <li>Cards: translateY(−2px); nunca scale &gt; 1.02</li>
+      <li>Parallax máx. 24px; zero no mobile</li>
+      <li>Nada &gt; 800ms exceto loops ambientais</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 08 MARKETING ═══════════ -->
+<section id="marketing" class="alt">
+  <span class="ghost" aria-hidden="true">08</span>
+  <p class="eyebrow">padrões de campanha</p>
+  <h2>Ticker, depoimentos, tiers.</h2>
+  <p class="lead">Componentes de marketing para heros e páginas de programa — sempre sobre Void, com wordmarks tipográficos fictícios.</p>
+  <div id="c-marketing" style="margin-top:28px"></div>
+</section>
+
+<!-- ═══════════ 09 VOZ ═══════════ -->
+<section id="voz">
+  <span class="ghost" aria-hidden="true">09</span>
+  <p class="eyebrow">tom de voz</p>
+  <h2>Confiante, direto, sem exclamações.</h2>
+  <p class="lead">Sempre "você". Números concretos valem mais que adjetivos. Técnico sem jargão.</p>
+  <div class="vox">
+    <div class="vx"><div class="k">headline</div><div class="t">Construa na borda. Entregue em qualquer lugar.</div></div>
+    <div class="vx"><div class="k">segurança</div><div class="t">247 bilhões de ameaças bloqueadas por dia. Automaticamente.</div></div>
+    <div class="vx"><div class="k">erro</div><div class="t">Não conseguimos salvar as alterações. Suas edições continuam aqui — tente novamente.</div></div>
+    <div class="vx"><div class="k">estado vazio</div><div class="t">Nenhum domínio ainda. Adicione o primeiro para ativar a malha.</div></div>
+    <div class="vx"><div class="k">carregando</div><div class="t">Propagando para 340 cidades…</div></div>
+    <div class="vx"><div class="k">confirmação</div><div class="t">Pronto. Suas alterações já estão na borda.</div></div>
+  </div>
+  <div class="cols2" style="margin-top:18px">
+    <div class="dd yes"><div class="head">✓ fazer</div><div class="bd">"Deploy em 1.2s" · "menos de 50 ms de 95% da população" — evidência mensurável.</div></div>
+    <div class="dd no"><div class="head">✗ evitar</div><div class="bd">"Ultra-rápido!" · "revolucionário" · "Clique aqui" · emoji · jargão sem explicação.</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 10 A11Y ═══════════ -->
+<section id="a11y" class="alt">
+  <span class="ghost" aria-hidden="true">10</span>
+  <p class="eyebrow">acessibilidade & performance</p>
+  <h2>Performance percebida é marca.</h2>
+  <div class="cols3" style="margin-top:28px">
+    <div class="panel"><h3 style="margin:0 0 10px">WCAG 2.2 AA</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">Contraste 4.5:1 no corpo · foco visível universal · teclado completo · skip-link · aria por componente · alvos ≥ 44px.</p></div>
+    <div class="panel"><h3 style="margin:0 0 10px">Reduced motion</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">Loops param, entradas viram fade, count-up mostra valor final — implementado nos tokens e nos canvas.</p></div>
+    <div class="panel"><h3 style="margin:0 0 10px">Core Web Vitals</h3><p style="margin:0;font-size:13.5px;color:var(--fog-500)">LCP &lt; 2.0s (hero tipográfico) · CLS ≈ 0 (espaço reservado) · INP &lt; 200ms (feedback em 120ms) · skeleton &gt; spinner.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 TOKENS ═══════════ -->
+<section id="tokens">
+  <span class="ghost" aria-hidden="true">11</span>
+  <p class="eyebrow">tokens</p>
+  <h2>Base + semânticos, prontos para código.</h2>
+  <p class="lead"><code>styles.css</code> é a única entrada. Tema claro em <code>:root</code>, escuro via <code>data-theme="dark"</code> por seção. Mapeamento Tailwind em <code>DESIGN-SYSTEM.md</code>.</p>
+  <table style="margin-top:24px">
+    <tr><th style="width:180px">Categoria</th><th>Tokens</th></tr>
+    <tr><td>Cores</td><td><code>--signal-*</code> <code>--pulse-*</code> <code>--void-*</code> <code>--fog-*</code> <code>--paper-*</code> <code>--ink-*</code> <code>--ok/warn/error/info-*</code> <code>--viz-1..5</code> <code>--surface-flood</code> + aliases semânticos</td></tr>
+    <tr><td>Tipografia</td><td><code>--font-display/body/mono</code> · <code>--text-hero…caption</code> (clamp) · <code>--leading-*</code> <code>--tracking-*</code></td></tr>
+    <tr><td>Espaçamento</td><td><code>--space-1…40</code> (4→160px)</td></tr>
+    <tr><td>Bordas & raios</td><td><code>--radius-xs/sm/md/lg/xl/full</code> · <code>--border-subtle/strong</code></td></tr>
+    <tr><td>Efeitos</td><td><code>--shadow-sm/md/lg</code> <code>--shadow-glow(-pulse)</code> · <code>--opacity-*</code> <code>--blur-overlay</code> · z-index 0→600</td></tr>
+    <tr><td>Motion</td><td><code>--dur-fast/base/slow/story</code> · <code>--ease-out/inout</code></td></tr>
+    <tr><td>Layout</td><td><code>--container-max/wide/prose</code> · <code>--gutter-*</code> · <code>--bp-*</code></td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ FLOOD FINAL ═══════════ -->
+<section class="floodwrap" aria-label="CTA final">
+  <div class="flood">
+    <span class="ftile" style="left:6%;top:16%;transform:rotate(-9deg)" aria-hidden="true"><i data-lucide="globe"></i></span>
+    <span class="ftile" style="left:14%;top:56%;transform:rotate(7deg);animation-delay:-2s" aria-hidden="true"><i data-lucide="shield"></i></span>
+    <span class="ftile" style="left:24%;top:26%;transform:rotate(4deg);animation-delay:-4s;width:52px;height:52px" aria-hidden="true"><i data-lucide="database"></i></span>
+    <span class="ftile" style="right:6%;top:20%;transform:rotate(10deg);animation-delay:-1s" aria-hidden="true"><i data-lucide="terminal"></i></span>
+    <span class="ftile" style="right:15%;top:58%;transform:rotate(-6deg);animation-delay:-3s" aria-hidden="true"><i data-lucide="cpu"></i></span>
+    <span class="ftile" style="right:25%;top:28%;transform:rotate(-12deg);animation-delay:-5s;width:52px;height:52px" aria-hidden="true"><i data-lucide="zap"></i></span>
+    <div class="inner">
+      <span class="fbadge">Meridian Connect 2026 · 19–21 out · <a href="#voz">Inscreva-se</a></span>
+      <h2>Construa sem fronteiras</h2>
+      <p>O único momento Signal Flood desta página — exatamente como a regra manda. Documentação completa, tokens e componentes prontos para o time construir.</p>
+      <a class="btn" href="DESIGN-SYSTEM.md">Ler a documentação</a>
+    </div>
+    <div class="fglow" aria-hidden="true"></div>
+    <div class="tickerband" id="t-flood"></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Meridian Networks — marca fictícia para fins de estudo</span>
+  <span><a href="ui_kits/website/index.html">homepage demo</a> · <a href="design-system-v1.html">versão anterior</a> · <a href="readme.md">readme</a></span>
+</footer>
+
+</main>
+
+<script>
+  // navegação ativa
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a'));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('on'); });
+          map[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  })();
+</script>
+
+<script type="text/babel-classic">
+window.__dsNS.then((NS) => {
+  const { Button, TextLink, Input, Select, Checkbox, Radio, Switch, Card, Badge, Tag, Metric, Alert, Tooltip, Tabs, Accordion, CodeBlock, NetworkMap, Globe, Ticker, Testimonial, TierCard } = NS;
+  const m = (id, el) => { const n = document.getElementById(id); if (n) ReactDOM.createRoot(n).render(el); };
+  const Row = ({ children, style }) => <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', ...style }}>{children}</div>;
+
+  m('hero-globe', <Globe height={520} showLabels style={{ position: 'absolute', inset: 0, height: '100%' }} />);
+  m('t-hero', <Ticker duration={26} items={['CDN em 340 cidades', 'Zero cold start', 'Zero Trust sem complexidade', 'Deploy em 1.2s', 'Inferência de IA na borda']} />);
+  m('t-flood', <Ticker tone="flood" duration={24} items={['Deploy em 340 cidades instantaneamente', 'Defesa contra os maiores ataques DDoS', 'Preço previsível, sem surpresas', 'Zero Trust que aposenta a VPN']} />);
+  m('g-map', <NetworkMap height={300} showLabels />);
+
+  m('use-dark', (
+    <>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fog-500)', width: '100%' }}>sobre void</span>
+      <Button size="sm">Começar grátis</Button>
+      <Badge tone="ok" dot>Operacional</Badge>
+      <TextLink href="#cores">Ver planos</TextLink>
+    </>
+  ));
+  m('use-light', (
+    <>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-400)', width: '100%' }}>sobre paper</span>
+      <Button size="sm">Começar grátis</Button>
+      <Badge tone="signal">Novo</Badge>
+      <TextLink href="#cores">Ver planos</TextLink>
+    </>
+  ));
+
+  m('c-actions', (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <Row>
+        <Button>Começar grátis</Button>
+        <Button variant="secondary">Falar com vendas</Button>
+        <Button variant="ghost">Ver documentação</Button>
+        <Button size="sm">Small</Button>
+        <Button size="lg">Large</Button>
+      </Row>
+      <Row>
+        <Button disabled>Disabled</Button>
+        <Button loading>Propagando…</Button>
+        <TextLink href="#componentes">Ver documentação</TextLink>
+        <TextLink href="#componentes" muted arrow={false}>Termos de uso</TextLink>
+      </Row>
+    </div>
+  ));
+
+  m('c-forms', (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px 24px' }}>
+      <Input label="Domínio" prefix="https://" mono placeholder="app.exemplo.com" hint="Aponte o DNS para a malha Meridian." />
+      <Input label="E-mail corporativo" type="email" defaultValue="ana@exemplo" error="Informe um e-mail válido." />
+      <Select label="Região primária" options={['Automático (Anycast)', 'América do Sul', 'Europa', 'Ásia-Pacífico']} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <Checkbox label="Ativar WAF gerenciado" defaultChecked />
+        <Radio name="ds-plan" value="pro" label="Pro — US$ 24/mês" defaultChecked />
+        <Switch label="Mitigação automática" defaultChecked />
+      </div>
+    </div>
+  ));
+
+  m('c-display', (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16, marginBottom: 20 }}>
+        <Card interactive>
+          <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}><Badge tone="signal">Novo</Badge><Badge tone="ok" dot>Operacional</Badge></div>
+          <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--ink-900)' }}>Meridian Shield</h3>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)' }}>Mitigação de DDoS em segundos, não minutos.</p>
+        </Card>
+        <Card>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}><Tag>Edge</Tag><Tag>Zero Trust</Tag><Tag onRemove={() => {}}>WAF</Tag></div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Badge tone="warn" dot>Degradado</Badge><Badge tone="error" dot>Bloqueado</Badge><Badge>Beta</Badge></div>
+        </Card>
+      </div>
+      <Row style={{ gap: 44 }}>
+        <Metric value={340} label="cidades na malha" />
+        <Metric value={247} unit="bi/dia" label="ameaças bloqueadas" />
+        <Metric value={28} unit="ms" label="latência média" />
+      </Row>
+    </div>
+  ));
+
+  m('c-feedback', (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <Alert tone="ok" title="Pronto. Suas alterações já estão na borda." />
+      <Alert tone="info" title="Propagando para 340 cidades…" />
+      <Alert tone="error" title="Não conseguimos salvar as alterações.">Suas edições continuam aqui — tente novamente.</Alert>
+      <Row>
+        <Tooltip content="Tempo até o primeiro byte"><Badge>TTFB</Badge></Tooltip>
+        <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>← hover para tooltip</span>
+      </Row>
+    </div>
+  ));
+
+  m('c-content', (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
+      <Tabs tabs={[
+        { label: 'Terminal', content: <CodeBlock title="terminal" cursor lines={['❯ meridian deploy', '# propagando para 340 cidades', '✓ ativo na borda em 1.2s']} /> },
+        { label: 'worker.js', content: <CodeBlock title="worker.js" lang="js" lines={["export default {", "  async fetch(req) {", "    return new Response('olá, borda');", "  }", "}"]} /> },
+      ]} />
+      <Accordion defaultOpen={0} items={[
+        { title: 'Como a mitigação funciona?', content: 'Ataques são absorvidos na borda, antes de chegarem à sua origem.' },
+        { title: 'Preciso mudar meu código?', content: 'Não. Aponte o DNS e a proteção é imediata.' },
+      ]} />
+    </div>
+  ));
+
+  m('c-marketing', (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <Ticker tone="flood" duration={22} items={['CDN em 340 cidades', 'Zero cold start', 'Zero Trust sem complexidade', 'Deploy em 1.2s']} />
+      <Testimonial items={[
+        { quote: 'Migramos 40 serviços em um fim de semana. A latência caiu 60%.', author: 'Ana Duarte', role: 'CTO, Nordwind', company: 'NORDWIND' },
+        { quote: 'O WAF bloqueou um ataque de 2 Tbps sem nenhuma ação nossa.', author: 'Rafael Lima', role: 'Head de SRE, Helix Bank', company: 'HELIX' },
+        { quote: 'Servimos inferência a 22 ms do usuário, em três continentes.', author: 'Marta Sousa', role: 'VP Eng, Orbitel', company: 'ORBITEL' },
+      ]} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 14 }}>
+        <TierCard name="Tier 3" value="US$ 10k" desc="Para começar sem investimento mínimo." criteria={['Bootstrapped ou auto-financiada', 'Até US$ 1M captados']} benefits={['Créditos: US$ 10k', 'Comunidade e eventos']} />
+        <TierCard name="Tier 2" value="US$ 100k" criteria={['Até US$ 5M captados', 'Indicação de parceiro']} benefits={['Créditos: US$ 100k', 'Sessões técnicas', 'Comunidade e eventos']} />
+        <TierCard name="Tier 1" value="US$ 350k" featured criteria={['US$ 5M+ captados', 'Indicação de parceiro']} benefits={['Créditos: US$ 350k', 'Suporte prioritário', 'Office hours quinzenais']} />
+      </div>
+    </div>
+  ));
+
+  if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+});
+</script>
+</body>
+</html>

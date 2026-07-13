@@ -1,0 +1,38 @@
+<!-- @dsCard group="Colors" viewport="700x300" subtitle="Signal Flood — anatomia: container sobre Void, tiles tracejados, glow, badge, ticker" name="Signal Flood" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { margin: 0; padding: 14px; background: var(--void-950); font-family: var(--font-body); }
+  .flood { position: relative; border-radius: var(--radius-lg); background: var(--surface-flood); color: var(--text-on-flood); text-align: center; overflow: hidden; padding: 40px 20px 0; background-image: radial-gradient(color-mix(in oklab, var(--void-950) 14%, transparent) 1px, transparent 1px); background-size: 14px 14px; }
+  .fbadge { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; border: 1px solid color-mix(in oklab, var(--void-950) 35%, transparent); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+  h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.05; }
+  .btn { display: inline-block; font-weight: 600; font-size: 12.5px; background: var(--paper-0); color: var(--ink-900); border-radius: 999px; padding: 8px 20px; }
+  .fglow { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); width: 70%; height: 110px; background: radial-gradient(ellipse at 50% 100%, rgba(255,241,204,0.95) 0%, rgba(255,214,140,0.5) 40%, transparent 72%); pointer-events: none; }
+  .ftile { position: absolute; width: 44px; height: 44px; border: 1.5px dashed color-mix(in oklab, var(--paper-0) 55%, transparent); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: color-mix(in oklab, var(--paper-0) 80%, transparent); background: color-mix(in oklab, var(--paper-0) 7%, transparent); }
+  .ftile svg { width: 20px; height: 20px; }
+  .band { position: relative; margin: 26px -20px 0; border-top: 1px dashed color-mix(in oklab, var(--void-950) 28%, transparent); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 0; white-space: nowrap; overflow: hidden; }
+  .note { font-family: var(--font-mono); font-size: 10px; color: var(--fog-500); margin: 10px 2px 0; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="flood">
+    <span class="ftile" style="left:5%;top:18%;transform:rotate(-9deg)" aria-hidden="true"><i data-lucide="globe"></i></span>
+    <span class="ftile" style="left:15%;top:56%;transform:rotate(7deg)" aria-hidden="true"><i data-lucide="shield"></i></span>
+    <span class="ftile" style="right:5%;top:22%;transform:rotate(10deg)" aria-hidden="true"><i data-lucide="terminal"></i></span>
+    <span class="ftile" style="right:15%;top:58%;transform:rotate(-6deg)" aria-hidden="true"><i data-lucide="cpu"></i></span>
+    <div style="position:relative;z-index:2">
+      <span class="fbadge">Meridian Connect 2026 · 19–21 out</span>
+      <h2>Construa sem fronteiras</h2>
+      <span class="btn">Começar grátis</span>
+    </div>
+    <div class="fglow" aria-hidden="true"></div>
+    <div class="band">deploy em 340 cidades ◆ defesa ddos ◆ preço previsível ◆ zero trust sem vpn</div>
+  </div>
+  <p class="note">máx. 1 momento por página · container arredondado sobre void · texto void-950 · botão paper em pílula · tiles tracejados (some no mobile) · glow na base · ticker colado à base</p>
+  <script>lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });</script>
+</body>
+</html>

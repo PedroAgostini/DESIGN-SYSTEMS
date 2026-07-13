@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" viewport="700x250" subtitle="Padrão antes/depois — caos operacional vs. calma Meridian" name="Antes / depois" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 14px; background: var(--void-900); font-family: var(--font-body); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .half { border-radius: var(--radius-md); position: relative; overflow: hidden; height: 222px; }
+  .chaos { background: var(--void-950); border: 1px solid rgba(185,193,206,0.10); }
+  .chaos h3, .calm h3 { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; margin: 0; text-align: center; }
+  .chaos h3 { color: var(--fog-100); padding-top: 22px; }
+  .chip { position: absolute; font-family: var(--font-mono); font-size: 9.5px; color: var(--fog-300); background: var(--void-850); border: 1px solid rgba(185,193,206,0.14); border-radius: 6px; padding: 5px 8px; max-width: 150px; line-height: 1.5; }
+  .p0 { color: var(--error-500); font-weight: 700; margin-right: 4px; }
+  .calm { background: var(--surface-flood); color: var(--text-on-flood); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .ok { font-family: var(--font-mono); font-size: 11px; background: color-mix(in oklab, var(--paper-0) 85%, transparent); color: var(--ink-900); border-radius: var(--radius-full); padding: 6px 14px; }
+  .cap { position: absolute; left: 10px; bottom: 8px; font-family: var(--font-mono); font-size: 9.5px; color: var(--fog-700); }
+</style>
+</head>
+<body>
+  <div class="half chaos">
+    <h3>Lutando contra a infra</h3>
+    <span class="chip" style="left:8%;top:34%"><span class="p0">P0</span>Latência alta — 250ms RTT por requisição</span>
+    <span class="chip" style="right:6%;top:48%">"Custos de egresso dobraram esta semana"</span>
+    <span class="chip" style="left:14%;top:66%">2931 incidentes abertos</span>
+    <span class="cap">void-950 · chips de alerta dispersos · ember para P0</span>
+  </div>
+  <div class="half calm">
+    <h3>Entregando com Meridian</h3>
+    <span class="ok">✓ 87 deploys hoje · tudo na borda</span>
+  </div>
+</body>
+</html>
